@@ -724,7 +724,7 @@ html{scroll-behavior:auto}
 .vbtn.go{background:linear-gradient(135deg,#FF7FBE,#B07CFF);color:#fff;box-shadow:0 5px 0 #9A64D8,0 10px 22px rgba(176,124,255,.35)}
 .vbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #E2CCF5}
 @media (hover:hover){.vbtn:hover{transform:translateY(-3px)}}
-.vhero-cat{width:100%;max-width:400px;justify-self:center;filter:drop-shadow(0 18px 20px rgba(150,90,200,.25));animation:bob 3.2s ease-in-out infinite}
+.vhero-cat{width:100%;max-width:400px;justify-self:center;filter:drop-shadow(0 18px 20px rgba(150,90,200,.25));animation:bob 3.2s ease-in-out infinite;scale:-1 1}   /* 좌우반전: 왼쪽(제목 쪽)을 바라봐요 */
 
 /* 내 냥냥이 */
 .vme{display:grid;grid-template-columns:auto minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2.5vw,28px);margin-top:8px;margin-bottom:12px}
@@ -879,24 +879,63 @@ html{scroll-behavior:auto}
 .spaceKey small{font-family:var(--body);font-size:13px;color:var(--ink2)}
 .runWrap{touch-action:none;cursor:pointer}
 @media(max-width:560px){.instBtn{font-size:15px;padding:5px 11px}.pianoW{padding:8px 6px 12px}.pbed{gap:1px}.pianoW .pkey small{display:none}.pianoW .pkey .jm{width:auto;background:none}.pianoW .pkey.octStart{margin-left:2px}}
+/* 풍선 터트리기: 배경 그림 + 그 위에 그리는 풍선 */
+.popWrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.popStage{position:relative;width:min(100%,620px,calc(100dvh - 250px));overflow:hidden;border-radius:22px;box-shadow:0 6px 0 rgba(160,110,200,.25),0 0 0 4px #fff;touch-action:none;cursor:pointer;-webkit-user-select:none;user-select:none;background:#9FD8FF}
+.popBg{position:absolute;left:0;width:100%;height:auto;max-width:none;pointer-events:none;display:block}
+.popCv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}   /* 풍선이 가장 위 레이어: 커지면 말풍선도 가려요 */
+.popBub{position:absolute;z-index:1;display:grid;place-items:center;text-align:center;background:#fff;border-radius:34% / 42%;color:#4A2F80;font-family:var(--display);line-height:1.3;padding:0 4px;pointer-events:none;white-space:nowrap}   /* 테두리·꼬리 없음: 그림 속 말풍선을 그대로 써요 */
+.popBub b{font-weight:400;color:#E0457E}
+.popCat{position:absolute;z-index:1;height:auto;max-width:none;pointer-events:none;transform-origin:50% 100%;will-change:transform}
+.popLegend{font-size:14px;color:var(--ink2);text-align:center;max-width:1000px}
+.popLegend b{font-family:var(--display);font-weight:400;color:#6A4BE0}
+/* 시작 안내: 배경 그림 없이 제목과 단계 글자만 게임 배경 위에 톡! 나왔다가 사라져요 */
+.popIntro{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;pointer-events:none;transition:opacity .4s,translate .4s;container-type:size}
+.popIntro.out{opacity:0;translate:0 -6%}
+.popTitle{font-family:var(--display);font-size:13cqw;line-height:1;letter-spacing:.02em;color:#7B3FE4;background:linear-gradient(180deg,#B06BFF 0%,#7B3FE4 55%,#5A2BC0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;paint-order:stroke fill;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 .6cqw .9cqw rgba(90,40,170,.35));animation:popTitleIn .6s cubic-bezier(.3,1.6,.5,1) both}
+.popLv{font-family:var(--display);font-size:4.6cqw;line-height:1;color:#fff;padding:1cqw 3.6cqw 1.2cqw;border-radius:999px;background:linear-gradient(180deg,#FF8FC8,#F0509A);border:.45cqw solid #fff;box-shadow:0 .5cqw 0 #C93C80,0 .8cqw 1.6cqw rgba(200,60,130,.35);animation:popTitleIn .6s .18s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes popTitleIn{0%{opacity:0;transform:scale(.3) translateY(30%)}70%{opacity:1}100%{opacity:1;transform:scale(1) translateY(0)}}
+/* 놀이터 제목 + 설명 두 줄을 한 덩어리로, 캐릭터는 그 오른쪽에 제목 윗선에 맞춰 같은 높이로 */
+.vtown-head{display:block}
+.vtown{--tfs:clamp(28px,4.4vw,50px);--dfs:clamp(15px,1.8vw,19px)}
+.vtown-txt{display:grid;grid-template-columns:auto minmax(0,max-content) auto;justify-content:start;column-gap:14px;row-gap:8px;align-items:center}
+.vtown-txt .vno{grid-column:1;grid-row:1}
+.vtown-txt h2{grid-column:2;grid-row:1;font-size:var(--tfs);line-height:1.2;word-break:keep-all}
+.town-desc{display:contents}
+.town-desc p{grid-column:2;grid-row:2;margin:0;min-width:0;font-size:var(--dfs);line-height:1.65;color:#5F4C7E;word-break:keep-all}
+.town-desc p span{font-family:var(--display);color:color-mix(in srgb,var(--tc) 72%,#3B2A4A)}
+/* 보이는 고양이(투명 여백 제외)의 높이 = 제목 한 줄 + 사이 간격 + 설명 두 줄.
+   그림마다 잰 여백 비율(--vt 위, --vh 그림 높이, --vl 왼쪽, --vr 오른쪽, --ar 가로/세로)로 크기를 키우고,
+   여백만큼 바깥으로 넘겨서 고양이 윗선 = 제목 윗선, 고양이 아랫선 = 설명 아랫선이 되게 해요. */
+.town-desc .vtown-cat{--ch:calc(var(--tfs) * 1.2 + 12px + var(--dfs) * 1.65 * 2);--gap:clamp(6px,1.6vw,18px);
+  --bh:calc(var(--ch) / var(--vh, 1));--bw:calc(var(--bh) * var(--ar, 1));
+  grid-column:3;grid-row:1 / span 2;align-self:start;width:var(--bw);height:var(--bh);max-width:none;object-fit:contain;   /* max-width:none: 칸 너비에 눌려 세로로 늘어나지 않게 */
+  margin:calc(var(--bh) * var(--vt, 0) * -1) calc(var(--bw) * var(--vr, 0) * -1) calc(var(--bh) * (1 - var(--vt, 0) - var(--vh, 1)) * -1) calc(var(--gap) - var(--bw) * var(--vl, 0));
+  filter:drop-shadow(0 10px 12px rgba(150,90,200,.2))}
+.town-desc .vtown-cat.flip{scale:-1 1}   /* 3·4번: 왼쪽을 바라보게 */
+@media(max-width:560px){
+  .vtown{--dfs:14px}
+  .vtown-txt{grid-template-columns:auto minmax(0,1fr) auto}
+  .town-desc p{grid-column:1 / span 2}
+  .town-desc .vtown-cat{--ch:96px;--gap:4px}
+}
 </style></head>
 <body>
 <div class="glitter" aria-hidden="true" id="glitter"></div>
 <div class="ruler" aria-hidden="true"></div>
 
 <main id="home" class="home-v">
- <nav class="vnav" aria-label="마을 바로가기"><div class="vnav-in">
+ <nav class="vnav" aria-label="놀이터 바로가기"><div class="vnav-in">
   <a href="#top" class="vlink brand" data-sec="top"><img src="img/nyang_1.png" alt="">처음</a>
-  <a href="#town-click" class="vlink" data-sec="town-click" style="--tc:#FF6FAE"><b>1</b>톡톡 터치</a>
+  <a href="#town-click" class="vlink" data-sec="town-click" style="--tc:#FF6FAE"><b>1</b>클릭 톡톡</a>
   <a href="#town-move" class="vlink" data-sec="town-move" style="--tc:#4FAEF0"><b>2</b>쓱쓱 밀기</a>
-  <a href="#town-key" class="vlink" data-sec="town-key" style="--tc:#2FB78E"><b>3</b>키보드</a>
-  <a href="#town-han" class="vlink" data-sec="town-han" style="--tc:#9A6CF0"><b>4</b>한글</a>
+  <a href="#town-key" class="vlink" data-sec="town-key" style="--tc:#2FB78E"><b>3</b>키캡</a>
+  <a href="#town-han" class="vlink" data-sec="town-han" style="--tc:#9A6CF0"><b>4</b>글자</a>
   <span class="vnav-r"><span class="pill cheesePill" id="homeCheese" title="내 참치"><i>🐟</i><span>0</span></span><button class="pill" id="bgmBtn" type="button" aria-pressed="true">🎵 음악 켜짐</button><button class="pill" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켜짐</button></span>
  </div></nav>
 
  <header class="vhero" id="top">
   <div class="vhero-txt">
-   <span class="vbadge">💻 크롬북 터치판</span>
    <h1>냥코놀이터</h1>
    <p>놀이를 하면 <b>참치</b>가 모여요. 참치로 스티커를 뽑아 도감을 채워 봐요!</p>
    <div class="vhero-btns">
@@ -915,26 +954,26 @@ html{scroll-behavior:auto}
  </section>
 
  <section class="vtown" id="town-click" style="--tc:#FF6FAE;--tb:#FFE4F1" aria-labelledby="h-click"><div class="vtown-in">
-  <div class="vtown-head"><div class="vtown-txt"><span class="vno">1</span><div class="town-title"><h2 id="h-click">톡톡 터치 마을</h2><img class="vtown-cat" src="img/pose1.png" alt=""></div><p>손가락으로 화면을 눌러서 놀아요.</p><ul class="vtags"><li>👆 톡 누르기</li><li>✌️ 두 번 톡톡</li><li>🖐️ 꾹 길게 누르기</li></ul></div></div>
+  <div class="vtown-head"><div class="vtown-txt"><span class="vno">1</span><h2 id="h-click">클릭 톡톡 놀이터</h2><div class="town-desc"><p>손가락으로 화면을 톡톡 눌러서 놀아요.<br><span>👆 톡 누르기 · ✌️ 두 번 톡톡 · 🖐️ 꾹 길게 누르기</span></p><img class="vtown-cat" src="img/pose1.png" alt="" style="--ar:1;--vt:.0287;--vh:.9163;--vl:.0431;--vr:.0343"></div></div></div>
   <div class="cards" data-town="click"></div>
  </div></section>
 
  <section class="vtown" id="town-move" style="--tc:#4FAEF0;--tb:#DFF1FF" aria-labelledby="h-move"><div class="vtown-in">
-  <div class="vtown-head"><div class="vtown-txt"><span class="vno">2</span><div class="town-title"><h2 id="h-move">쓱쓱 밀기 마을</h2><img class="vtown-cat" src="img/town2.webp" alt=""></div><p>손가락을 대고 움직여서 놀아요.</p><ul class="vtags"><li>☝️ 손가락으로 쓸기</li><li>🧺 끌어서 놓기</li><li>✏️ 누른 채 그리기</li></ul></div></div>
+  <div class="vtown-head"><div class="vtown-txt"><span class="vno">2</span><h2 id="h-move">쓱쓱 밀기 놀이터</h2><div class="town-desc"><p>손가락을 화면에 대고 쓱쓱 움직여서 놀아요.<br><span>☝️ 손가락으로 쓸기 · 🧺 끌어서 놓기 · ✏️ 누른 채 그리기</span></p><img class="vtown-cat" src="img/town2.webp" alt="" style="--ar:1.0942;--vt:.0304;--vh:.9119;--vl:.0361;--vr:.0222"></div></div></div>
   <div class="cards" data-town="move"></div>
  </div></section>
 
  <section class="vtown" id="town-key" style="--tc:#2FB78E;--tb:#DDF7EC" aria-labelledby="h-key"><div class="vtown-in">
-  <div class="vtown-head"><div class="vtown-txt"><span class="vno">3</span><div class="town-title"><h2 id="h-key">키보드 마을</h2><img class="vtown-cat" src="img/town3.webp" alt=""></div><p>크롬북 키보드를 펼치고 놀아요.</p><ul class="vtags"><li>🔍 특수 키</li><li>⬅️ 방향키</li><li>⎵ 스페이스바</li><li>🎹 가운뎃줄 연주</li></ul></div></div>
+  <div class="vtown-head"><div class="vtown-txt"><span class="vno">3</span><h2 id="h-key">키캡 놀이터</h2><div class="town-desc"><p>키보드 키캡을 눌러서 놀아요. 화면 자판으로도 돼요.<br><span>🔍 특수 키 · ⬅️ 방향키 · ⎵ 스페이스바 · 🎹 건반 연주</span></p><img class="vtown-cat flip" src="img/town3.webp" alt="" style="--ar:1.0942;--vt:.0122;--vh:.9605;--vl:.1861;--vr:.1083"></div></div></div>
   <div class="cards" data-town="key"></div>
  </div></section>
 
  <section class="vtown" id="town-han" style="--tc:#9A6CF0;--tb:#EEE4FF" aria-labelledby="h-han"><div class="vtown-in">
-  <div class="vtown-head"><div class="vtown-txt"><span class="vno">4</span><div class="town-title"><h2 id="h-han">한글 마을</h2><img class="vtown-cat" src="img/town4.webp" alt=""></div><p>두벌식 자판으로 한글을 쳐요.</p><ul class="vtags"><li>ㄱ 자판 자리</li><li>📝 낱말 치기</li><li>🔢 숫자와 띄어쓰기</li></ul></div></div>
+  <div class="vtown-head"><div class="vtown-txt"><span class="vno">4</span><h2 id="h-han">글자 놀이터</h2><div class="town-desc"><p>두벌식 자판으로 한글 글자를 쳐요.<br><span>ㄱ 자판 자리 · 📝 낱말 치기 · 🔢 숫자와 띄어쓰기</span></p><img class="vtown-cat" src="img/town4_left.webp" alt="" style="--ar:1.0942;--vt:.0091;--vh:.9635;--vl:.1306;--vr:.1"></div></div></div>
   <div class="cards" data-town="han"></div>
  </div></section>
 
- <footer class="vfoot"><div class="teacher-area"><details><summary>선생님 안내 및 학습 기록 초기화</summary><p>터치 마을과 밀기 마을은 화면을 만져요. 키보드·한글 마을은 크롬북 노트북 모드에서 사용해요. 학습 기록은 이 브라우저에 저장됩니다.</p><button type="button" id="resetBtn">참치·스티커·단계 모두 지우기</button></details></div></footer>
+ <footer class="vfoot"><div class="teacher-area"><details><summary>선생님 안내 및 학습 기록 초기화</summary><p>클릭 톡톡 놀이터와 쓱쓱 밀기 놀이터는 화면을 만져요. 키캡·글자 놀이터는 키보드나 화면 자판으로 해요. 학습 기록은 이 브라우저에 저장됩니다.</p><button type="button" id="resetBtn">참치·스티커·단계 모두 지우기</button></details></div></footer>
 </main>
 
 <main id="stage" class="wrap" hidden>
@@ -1364,35 +1403,167 @@ const fmtAlt = m => m >= 10000 ? `${num(Math.round(m / 1000))}km` : `${num(Math.
 /* ================= games ================= */
 const GAMES = [
 /* ---- 1. click: balloons ---- */
-{ id: 'pop', town: 'click', title: '풍선 톡톡', skill: '톡 누르기', color: 'var(--tomato)', r: -1.5,
-  desc: '하늘로 날아가는 풍선을 콕 눌러 터뜨려요.',
-  how: ['손가락으로 풍선을 <b>톡</b>! 화면을 살짝 눌렀다 떼요.', '2단계부터는 💣 <b>폭탄 풍선</b>은 누르면 안 돼요.', '반짝이는 <b>황금 풍선</b>을 터뜨리면 참치가 나와요!'],
-  levels: [['큰 풍선', '느린 풍선 15개'], ['폭탄 조심', '작은 풍선 20개, 폭탄은 피해요'], ['흔들 풍선', '빠르게 흔들리는 풍선 25개']],
+{ id: 'pop', town: 'click', title: '풍선 터트리기', skill: '톡 누르기', color: 'var(--tomato)', r: -1.5,
+  desc: '풍선을 톡 눌러 크게 부풀려 터트려요.',
+  how: ['풍선은 계속 바람이 빠져서 <b>점점 작아져요</b>.', '풍선을 손가락으로 <b>톡톡</b> 누르면 다시 <b>커져요</b>. 쉬지 말고 톡톡!', '풍선이 화면 끝에 닿으면 <b>펑!</b> 빨리 터트릴수록 점수가 높아요. 기회는 <b>한 번</b>!'],
+  levels: [['맑은 하늘', '천천히 바람이 빠져요'], ['무지개 하늘', '바람이 더 빨리 빠져요']],
   run(c) {
-    const L = c.level, GOAL = [15, 20, 25][L], BOMB = [0, .22, .28][L];
-    const sky = el('div', 'sky'); c.body.append(sky);
-    let n = 0, booms = 0; const t0 = performance.now();
-    const hud = () => c.hud(chip('🎈', `${n} / ${GOAL}`) + (L ? chip('💣', `${booms}`) : '') + chip('⏱', `${secs(t0)}초`)); hud(); c.every(hud, 500);
-    const spawn = () => {
-      if (sky.querySelectorAll('.bw').length >= [6, 8, 9][L]) return;
-      const kind = Math.random() < BOMB ? 'bomb' : (L && Math.random() < .12 ? 'gold' : '');
-      const s = [rand(100, 116), rand(70, 92), rand(58, 76)][L], w = el('div', 'bw' + (L === 2 ? ' sway' : ''));
-      w.style.setProperty('--x', rand(4, 84) + '%'); w.style.setProperty('--d', [rand(8, 10), rand(6, 8), rand(4.6, 6.2)][L] + 's'); w.style.setProperty('--sw', rand(-8, 8) + 'deg');
-      const it = pick(STUFF), b = el('button', 'balloon ' + kind, `<span>${kind === 'bomb' ? '💣' : kind === 'gold' ? '🐟' : it[0]}</span>`);
-      b.type = 'button'; b.style.setProperty('--s', s + 'px'); b.style.setProperty('--c', pick(BCOL)); b.setAttribute('aria-label', kind === 'bomb' ? '폭탄 풍선' : '풍선');
-      if (L === 2) b.style.animationDuration = rand(1.1, 2) + 's';
-      w.append(b); sky.append(w);
-      w.addEventListener('animationend', e => { if (e.target === w) w.remove(); });
-      b.addEventListener('click', () => {
-        if (!c.alive || b.classList.contains('popped')) return;
-        b.classList.add('popped'); w.style.animationPlayState = 'paused'; setTimeout(() => w.remove(), 420);
-        if (kind === 'bomb') { b.innerHTML = '<span class="pang">펑!</span>'; booms++; n = Math.max(0, n - 2); sfx.boom(); hud(); return; }
-        b.innerHTML = '<span class="pang">팡!</span>'; sfx.pop(); n++; hud();
-        if (kind === 'gold') addCheese(2, b);
-        if (n >= GOAL) { const t = secs(t0); c.done(L ? (booms === 0 ? 3 : booms <= 2 ? 2 : 1) : (t <= 40 ? 3 : t <= 60 ? 2 : 1), `풍선 ${GOAL}개를 ${t}초 만에 터뜨렸어요!${L ? ` 폭탄은 ${booms}번 건드렸어요.` : ''}`); }
-      });
+    const L = c.level;
+    // 가로 배경 그림(1672×941): 선생님이 주신 그림에서 말풍선 속 글자만 지웠어요. 고양이는 따로 오려 내서(pop_cat) 움직여요
+    // src: 시작 화면 포스터(글자 있음) · game: 게임 배경 · 풍선 크기는 화면 높이에 맞춰 예전과 같은 비율로 시작해요
+    const BG = [
+      { src: 'img/pop_bg1.webp', game: 'img/pop_game1.webp', w: 1672, h: 941, cut: 0, rx: 187 * .5 * .65, ry: 198 * .5 * .65, bub: [350, 595, 650, 765], bubRadius: '50%', font: 44, cat: [0, 500, 340, 941], hello: '풍선을 빨리<br>터뜨려요!' },
+      { src: 'img/pop_bg2.webp', game: 'img/pop_game2.webp', w: 1672, h: 941, cut: 0, rx: 202 * .5 * .65, ry: 213 * .5 * .65, bub: [350, 595, 650, 765], bubRadius: '50%', font: 44, cat: [0, 500, 340, 941], hello: '더 빠르게<br>풍선을 터뜨려요!' },
+    ][L];
+    // 풍선은 게임 화면 정중앙에서 시작해요
+    BG.cx = BG.w / 2; BG.cy = BG.cut + (BG.h - BG.cut) / 2;
+    // 풍선은 천천히, 계속 작아져요(거의 사라질 만큼 MIN배까지). 톡 누를 때마다 조금씩만 커져요.
+    // 크기 범위(처음 → 화면 끝)를 기준으로: 1단계 약 25번, 2단계 약 32번 톡이면 펑
+    const MIN = .06, ROUNDS = 1, LIMIT = 20;   // 단계마다 기회는 한 번!
+    const EASE = .35;   // 톡 누르면 바람이 이만큼(초)에 걸쳐 스르륵 들어가요 → 작아질 때처럼 부드럽게 커져요
+    const RANGE = Math.min((BG.h - BG.cut) / 2 / BG.ry, (BG.w / 2) / BG.rx) - 1;
+    const GROW = RANGE / [25, 32][L], DECAY = [.13, .2][L];   // DECAY: 1초에 지금 크기의 13%(2단계 20%)씩 천천히 줄어요 → 작아지고 또 작아져요
+    const PTS = [[5, 100], [8, 80], [11, 60], [15, 40], [20, 20]];   // 톡 횟수가 늘어난 만큼 시간도 넉넉히
+    const pointsFor = t => (PTS.find(p => t <= p[0]) || [0, 0])[1];
+    const IW = BG.w, IH = BG.h, SH = IH - BG.cut;
+    const wrap = el('div', 'popWrap'), stageEl = el('div', 'popStage'), bgImg = el('img', 'popBg'), cv = el('canvas', 'popCv'), bub = el('div', 'popBub');
+    bgImg.src = BG.game; bgImg.alt = ''; stageEl.style.aspectRatio = `${IW} / ${SH}`;
+    const [bl, bt, br, bb] = BG.bub;
+    // 그림 속 말풍선은 그대로 두고, 그 안의 글자 자리만 흰색으로 덮어 새 말을 써요 (말풍선 위치·모양은 원래 그대로)
+    Object.assign(bub.style, { left: bl / IW * 100 + '%', top: (bt - BG.cut) / SH * 100 + '%', width: (br - bl) / IW * 100 + '%', height: (bb - bt) / SH * 100 + '%', borderRadius: BG.bubRadius });
+    stageEl.style.width = `min(100%, 1000px, calc((100dvh - 250px) * ${(IW / SH).toFixed(3)}))`;   // 가로 그림이 한 화면에 쏙
+    bub.innerHTML = `<span>${BG.hello}</span>`;
+    const legend = el('div', 'popLegend', '⏱ 빨리 터트릴수록 점수가 높아요: ' + PTS.map(([s, p]) => `<b>${s}초</b> 안 ${p}점`).join(' · '));
+    // 고양이: 배경에서 오려 낸 고양이 그림을 같은 자리에 겹쳐 놓고, 발밑을 기준으로 살짝 늘었다 줄었다 해요
+    // (항상 원래보다 조금 크거나 같게만 움직여서 뒤의 원래 고양이가 비치지 않아요)
+    const CAT = BG.cat;
+    const catImg = el('img', 'popCat'); catImg.src = `img/pop_cat${L + 1}.webp`; catImg.alt = '';
+    Object.assign(catImg.style, { left: CAT[0] / IW * 100 + '%', top: (CAT[1] - BG.cut) / SH * 100 + '%', width: (CAT[2] - CAT[0]) / IW * 100 + '%' });
+    let hop = 0, cheer = 0;   // hop: 톡 누를 때 통통, cheer: 펑! 터지면 신나서 폴짝폴짝
+    stageEl.append(bgImg, catImg, cv, bub); wrap.append(stageEl, legend); c.body.append(wrap);
+    const g = cv.getContext('2d'); let k = 1, dpr = 1;
+    const fit = () => { const w = stageEl.clientWidth || 400; dpr = window.devicePixelRatio || 1; k = w / IW; cv.width = w * dpr; cv.height = w * SH / IW * dpr; g.setTransform(dpr * k, 0, 0, dpr * k, 0, -BG.cut * dpr * k); bgImg.style.top = (-BG.cut * k) + 'px'; bub.style.fontSize = (BG.font * k) + 'px'; };   // 글자 크기도 원래 그림 글자와 같게
+    fit(); c.on(window, 'resize', fit);
+    const say = html => { bub.innerHTML = `<span>${html}</span>`; };   // 글자만 바뀌고 움직이지 않아요 (말풍선 그림과 어긋나지 않게)
+    // 상태
+    let round = 0, s = 1, air = 0, lastTap = 0, tRound = 0, now = 0, total = 0, best = null, phase = 'intro', burst = null, squash = 0, warned = false;
+    const results = [];
+    const hud = () => c.hud(chip('⏱', phase === 'play' ? `${(now - tRound).toFixed(1)}초` : '-') + chip('⭐', `${total}점`) + (DATA.popBest && DATA.popBest[L] ? chip('🏆', `최고 ${DATA.popBest[L].toFixed(1)}초`) : ''));
+    // 풍선 그리기: 가운데를 기준으로 커져요. 터지기 직전엔 주황빛으로 팽팽하게
+    const drawBalloon = (sc, wob) => {
+      const rx = BG.rx * sc * (1 + wob), ry = BG.ry * sc * (1 - wob * .6), cx = BG.cx, cy = BG.cy;
+      const tension = Math.min(1, Math.max(0, (sc - 1) / (maxS() - 1)));
+      const ks = Math.max(.6, Math.min(1.6, rx / 95));   // 매듭·선 굵기도 풍선 크기에 맞춰요
+      const thin = 1.2 / k;   // 가장 얇은 테두리: 화면에서 약 1픽셀
+      const gr = g.createRadialGradient(cx - rx * .35, cy - ry * .4, rx * .08, cx, cy, Math.max(rx, ry) * 1.05);
+      gr.addColorStop(0, '#FFFBD0'); gr.addColorStop(.35, tension > .7 ? '#FFD84A' : '#FFE53A'); gr.addColorStop(1, tension > .7 ? '#FF9A1F' : '#FFB800');
+      g.save(); g.shadowColor = 'rgba(255,220,80,.55)'; g.shadowBlur = 30 * ks;
+      g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fillStyle = gr; g.fill(); g.restore();
+      g.lineWidth = thin; g.strokeStyle = '#F08C00'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.stroke();
+      // 매듭 (줄은 없어요)
+      // 진짜 풍선처럼: 아래가 오므라든 목 → 작고 둥근 묶음 매듭 → 살짝 벌어진 끝자락
+      {
+        const by = cy + ry - 1;                  // 풍선 바닥
+        g.fillStyle = '#FFC400'; g.strokeStyle = '#F08C00'; g.lineWidth = thin;
+        // 목 (곡선으로 오므라짐)
+        g.beginPath();
+        g.moveTo(cx - 7 * ks, by - 2 * ks);
+        g.quadraticCurveTo(cx - 2.5 * ks, by + 3 * ks, cx - 3 * ks, by + 6 * ks);
+        g.lineTo(cx + 3 * ks, by + 6 * ks);
+        g.quadraticCurveTo(cx + 2.5 * ks, by + 3 * ks, cx + 7 * ks, by - 2 * ks);
+        g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(cx - 7 * ks, by - 1 * ks); g.quadraticCurveTo(cx - 2.5 * ks, by + 3 * ks, cx - 3 * ks, by + 6 * ks);
+        g.moveTo(cx + 7 * ks, by - 1 * ks); g.quadraticCurveTo(cx + 2.5 * ks, by + 3 * ks, cx + 3 * ks, by + 6 * ks); g.stroke();
+        // 끝자락 (매듭 아래로 살짝 벌어진 고무)
+        g.beginPath();
+        g.moveTo(cx - 3 * ks, by + 9 * ks);
+        g.quadraticCurveTo(cx - 7 * ks, by + 14 * ks, cx - 6 * ks, by + 15.5 * ks);
+        g.quadraticCurveTo(cx, by + 13.5 * ks, cx + 6 * ks, by + 15.5 * ks);
+        g.quadraticCurveTo(cx + 7 * ks, by + 14 * ks, cx + 3 * ks, by + 9 * ks);
+        g.closePath(); g.fill(); g.stroke();
+        // 둥근 매듭
+        g.beginPath(); g.ellipse(cx, by + 7.5 * ks, 4.2 * ks, 3 * ks, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      }
+      // 반짝이
+      g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.ellipse(cx - rx * .42, cy - ry * .45, rx * .2, ry * .12, -.7, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(cx - rx * .62, cy - ry * .12, rx * .06, ry * .05, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(cx + rx * .55, cy + ry * .5, rx * .05, ry * .1, .5, 0, Math.PI * 2); g.fill();
     };
-    spawn(); c.every(spawn, [900, 650, 520][L]);
+    const maxS = () => Math.min((BG.cy - BG.cut) / BG.ry, (IH - BG.cy) / BG.ry, BG.cx / BG.rx, (IW - BG.cx) / BG.rx);   // 위·아래·양옆 어느 끝에든 닿는 크기
+    const hit = e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / k, y = (e.clientY - r.top) / k + BG.cut; const hx = Math.max(BG.rx * s * 1.25, 70), hy = Math.max(BG.ry * s * 1.25, 75), dx = (x - BG.cx) / hx, dy = (y - BG.cy) / hy; return dx * dx + dy * dy <= 1; };   // 작아져도 손가락으로 누르기 쉽게 넉넉히
+    const tap = () => {
+      if (!c.alive || phase !== 'play') return;
+      air += GROW; lastTap = now; warned = false; hop = Math.min(1, hop + .45);   // 바로 커지지 않고, 넣은 바람이 조금씩 들어가요
+      tone(300 + Math.max(0, (s + air - MIN) / (maxS() - MIN)) * 500, .09, 'sine', .1);   // 바람 넣는 소리, 커질수록 높아져요
+      if (Math.random() < .25) say(pick(['톡톡! 더 눌러요!', '좋아요, 쑥쑥 커져요!', '조금만 더!', '빵빵해져요!']));
+    };
+    stageEl.addEventListener('pointerdown', e => { if (e.button > 0) return; e.preventDefault(); if (phase === 'play' && hit(e)) tap(); });
+    c.key = (e, code) => { if (e.repeat) return; if (code === 'Space' || code === 'Enter') tap(); };
+    const popNow = () => {
+      phase = 'popped'; const t = now - tRound, pts = pointsFor(t);
+      total += pts; results.push(t); if (best == null || t < best) best = t;
+      DATA.popBest = DATA.popBest || {}; if (!DATA.popBest[L] || t < DATA.popBest[L]) { DATA.popBest[L] = t; persist(); }
+      burst = { t: now, s, parts: Array.from({ length: 26 }, (_, i) => ({ a: i / 26 * Math.PI * 2 + rand(-.2, .2), v: rand(380, 760), r: rand(10, 22), c: pick(['#FFE53A', '#FFB800', '#FF8FB8', '#9DD6FF', '#B6EBA0']) })) };
+      cheer = 1; sfx.boom(); sfx.pop(); addCheese(Math.max(1, Math.round(pts / 20)), stageEl); hud();
+      say(`펑! <b>${t.toFixed(1)}초</b><br>${pts}점!`);
+      c.later(nextRound, 1500);
+    };
+    const timeUp = () => { phase = 'popped'; results.push(null); sfx.bad(); say('시간이 끝났어요!<br>다음엔 더 빨리!'); hud(); c.later(nextRound, 1500); };
+    const nextRound = () => {
+      round++; if (burst) burst.fade = now;   // 펑 구름은 새 풍선이 나올 때 부드럽게 사라져요
+      if (round >= ROUNDS) {
+        const st = total >= 80 ? 3 : total >= 40 ? 2 : 1;
+        c.done(st, best != null ? `풍선을 ${best.toFixed(1)}초 만에 터트렸어요! ${total}점` : '이번엔 풍선이 안 터졌어요. 다시 해 봐요!'); return;
+      }
+      s = 1; air = 0; phase = 'ready'; say(`${round + 1}번째 풍선!<br>준비~`); hud();
+      c.later(() => { phase = 'play'; tRound = now; lastTap = now; say('톡톡! 시작!'); }, 900);
+    };
+    // 시작 전에 단계 포스터(글자 있는 그림)를 잠깐 보여 줘요
+    const intro = el('div', 'popIntro', `<div class="popTitle">풍선톡톡</div><div class="popLv">${L + 1}단계</div>`); stageEl.append(intro);
+    c.later(() => { intro.classList.add('out'); }, 1600);
+    c.later(() => { intro.remove(); phase = 'play'; tRound = now; lastTap = now; say(BG.hello); }, 2000);
+    const t0 = performance.now(); let lastF = 0, lastHud = 0;
+    c.raf(t => {
+      now = (t - t0) / 1000; const dt = Math.min(.05, now - lastF); lastF = now;
+      if (phase === 'play') {
+        const inflow = air * (1 - Math.exp(-dt / (EASE / 3)));   // 넣은 바람이 부드럽게(처음엔 조금 빠르게, 점점 천천히) 들어가요
+        air -= inflow; s += inflow;
+        s = Math.max(MIN, s - Math.min(s, 1) * DECAY * dt);   // 계속, 천천히 바람이 빠져요 (작을 땐 비율로 사라지듯, 클 땐 일정하게 → 톡톡 누르면 이길 수 있어요)
+        if (s >= maxS()) popNow();
+        if (!warned && now - lastTap > 1.2) { warned = true; say('바람이 빠져요!'); }
+        if (now - tRound >= LIMIT) timeUp();
+        if (now - lastHud > .1) { lastHud = now; hud(); }
+      }
+      squash = Math.max(0, squash - .12);
+      // 고양이 움직임: 평소엔 천천히 숨 쉬듯, 톡 누르면 통, 터지면 폴짝폴짝 (크기는 늘 1 이상)
+      hop *= Math.exp(-dt * 7); cheer = Math.max(0, cheer - dt / 1.4);
+      const breath = (1 - Math.cos(now * 2.6)) / 2, jump = cheer * Math.abs(Math.sin(cheer * 14));
+      catImg.style.transform = `scale(${(1.004 + .008 * breath + .012 * hop + .012 * jump).toFixed(4)}, ${(1.004 + .02 * breath + .035 * hop + .05 * jump).toFixed(4)})`;
+      g.clearRect(0, BG.cut, IW, SH);
+      if (phase !== 'intro' && (phase !== 'popped' || !burst)) {   // 시작 안내 글자가 떠 있는 동안엔 풍선을 숨겨요
+        const jitter = phase === 'play' && s > maxS() * .9 ? Math.sin(now * 60) * .012 : 0;
+        drawBalloon(s, squash * .05 + jitter);
+      }
+      if (burst) {
+        const a = now - burst.t, fadeA = burst.fade ? Math.max(0, 1 - (now - burst.fade) / .45) : 1;
+        if (fadeA <= 0) burst = null;
+        else {
+          // 펑 구름: 터진 풍선 크기만큼 하얀 뭉게구름이 퐁!
+          const grow = Math.min(1, .75 + a * 2.5), R = BG.rx * burst.s * 1.05 * grow, Ry = BG.ry * burst.s * 1.05 * grow, cx = BG.cx, cy = BG.cy + 8;
+          const puffs = [[0, 0, 1]].concat(Array.from({ length: 12 }, (_, i) => { const t = i / 12 * Math.PI * 2; return [Math.cos(t) * .78, Math.sin(t) * .8, .42]; }), [[0, 1.02, .32]]);
+          g.save(); g.globalAlpha = fadeA;
+          g.fillStyle = '#C9B8F2'; for (const [px, py, pr] of puffs) { g.beginPath(); g.arc(cx + px * R, cy + py * Ry, pr * R + 8, 0, Math.PI * 2); g.fill(); }
+          g.fillStyle = '#FFFFFF'; for (const [px, py, pr] of puffs) { g.beginPath(); g.arc(cx + px * R, cy + py * Ry, pr * R, 0, Math.PI * 2); g.fill(); }
+          g.fillStyle = 'rgba(255,240,250,.9)'; g.beginPath(); g.ellipse(cx - R * .25, cy - Ry * .3, R * .35, Ry * .18, -.4, 0, Math.PI * 2); g.fill();
+          // 조각(색종이)이 사방으로
+          for (const p of burst.parts) { const d = p.v * a, x = cx + Math.cos(p.a) * d, y = cy + Math.sin(p.a) * d + 400 * a * a; g.globalAlpha = fadeA * Math.max(0, 1 - a / 1.3); g.fillStyle = p.c; g.beginPath(); g.ellipse(x, y, p.r, p.r * .55, p.a, 0, Math.PI * 2); g.fill(); }
+          g.globalAlpha = fadeA; g.fillStyle = '#FF5C7A'; g.strokeStyle = '#fff'; g.lineWidth = 12; g.font = `${Math.round(Math.min(150, 110 + a * 80))}px Jua, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.strokeText('펑!', cx, cy); g.fillText('펑!', cx, cy);
+          g.restore();
+        }
+      }
+    });
+    hud();
   } },
 
 /* ---- 2. click: pick the right one ---- */
