@@ -316,7 +316,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;l
 .ditem{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-family:var(--emoji);font-size:60px;line-height:1;animation:prizein .5s cubic-bezier(.3,1.6,.6,1) both}
 .hop{position:absolute;font-family:var(--emoji);font-size:52px;line-height:1;transition:transform .6s ease,opacity .3s ease .5s;pointer-events:none;z-index:3}
 
-/* 엄마 아기 짝꿍 (메모리 카드): 뒷면은 어두운 우주, 금빛 행성 문양 */
+/* 짝꿍 카드 (메모리 카드): 뒷면은 어두운 우주, 금빛 행성 문양 */
 .memScene{display:flex;flex-direction:column;gap:12px;align-items:center}
 .memGrid{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(6px,1.4vw,14px);width:min(100%,760px,calc((100dvh - 250px) * var(--cols) / var(--rows) * .75))}
 .memCard{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:900px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -348,15 +348,109 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;l
 .memCard:not(.open):hover .memIn{transform:translateY(-3px)}
 .memCard.open{cursor:default}
 
+/* 위쪽 메뉴의 펼침 줄 */
+.vsub{border-top:2px solid #fff;background:rgba(255,250,254,.94);animation:vsubIn .22s ease}
+@keyframes vsubIn{from{opacity:0;transform:translateY(-6px)}}
+.vsub-in{max-width:1240px;margin-inline:auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
+.vsub-in::-webkit-scrollbar{display:none}
+.vsubBtn{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:5px 15px 5px 6px;border-radius:999px;border:2px solid color-mix(in srgb,var(--tc) 45%,#fff);background:#fff;color:var(--ink);font-family:var(--display);font-size:16px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.vsubBtn i{font-style:normal;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tc);color:#fff;font-size:13px}
+.vsubBtn.boss{padding-left:15px;background:linear-gradient(135deg,#2A2160,#4B3A9A);color:#FFE9A8;border-color:transparent}
+@media (hover:hover){.vsubBtn:hover{background:color-mix(in srgb,var(--tc) 14%,#fff)}.vsubBtn.boss:hover{background:linear-gradient(135deg,#352A78,#5A47B0)}}
+.vlink[data-sec^="town-"]::after{content:'▾';font-size:12px;margin-left:-2px;opacity:.55;transition:transform .2s}
+.vlink.open::after{transform:rotate(180deg)}
+
+/* AI 놀이터 수업 */
+.aiWrap{max-width:860px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.aiProg{display:flex;align-items:center;gap:10px}
+.aiBar{flex:1;height:16px;background:#F1E6F5;border-radius:999px;overflow:hidden}
+.aiBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FF9FB8,#9A82E8);border-radius:999px;transition:width .4s}
+.aiN{font-family:var(--display);font-size:18px;min-width:56px;text-align:right}
+.aiSlide{background:#FFFBF6;border-radius:22px;padding:clamp(16px,2.6vw,26px);box-shadow:inset 0 0 0 2px #F3E6DA;min-height:320px;font-size:clamp(16px,1.9vw,19px);line-height:1.6}
+.aiSlide.in{animation:aiIn .3s ease}
+@keyframes aiIn{from{opacity:0;transform:translateY(10px)}}
+.aiSlide h2{font-size:clamp(24px,3.6vw,32px);margin:0 0 10px;line-height:1.3;word-break:keep-all}
+.aiSlide p{margin:8px 0;word-break:keep-all}
+.aiSlide b{font-family:var(--display);font-weight:400;color:#6A4BE0}
+.aiTag{display:inline-block;background:#FFF1B8;border-radius:999px;padding:2px 12px;font-family:var(--display);font-size:16px;margin-bottom:6px}
+.aiTag.m{background:#FF9FB8;color:#fff}
+.aiNote{background:#FFF1B8;border-radius:16px;padding:10px 14px;font-size:.92em}
+.aiSay{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.aiSay img{width:58px;height:58px;flex:none;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 3px #FFE1EA}
+.aiBub{flex:1;background:#FFE1EA;border-radius:18px;padding:10px 16px;word-break:keep-all}
+.aiBub.mint{background:#D6F4E7}.aiBub.lav{background:#ECE4FF}.aiBub.sky{background:#DCEEFF}
+.aiGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.aiTile{background:#fff;border-radius:18px;padding:12px;text-align:center;border:3px solid #F3E6DA}
+.aiTile .e{font-family:var(--emoji);font-size:40px;line-height:1.2}
+.aiTile b{display:block;font-size:20px;color:var(--ink)!important}
+.aiTile span{display:block;font-size:15px;color:#7D6C88;line-height:1.4}
+.aiFlow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:12px 0}
+.aiFlow .aiTile{flex:1 1 150px}
+.aiFlow .arr{align-self:center;font-size:28px;color:#9A82E8}
+.aiSteps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.aiSteps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:#fff;border-radius:16px;min-height:50px}
+.aiSteps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:36px;height:36px;border-radius:50%;background:#9A82E8;color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:20px}
+.aiQ{text-align:center;background:#fff;border-radius:20px;padding:16px;margin:10px 0;border:3px dashed #F3E6DA}
+.aiQ .e{font-family:var(--emoji);font-size:56px;line-height:1.2}
+.aiQ .q{font-family:var(--display);font-size:clamp(20px,2.6vw,24px);line-height:1.4;word-break:keep-all}
+.aiChoices{display:grid;gap:10px;margin-top:12px}
+.aiChoices.two{grid-template-columns:1fr 1fr}
+.aiChoice{background:#fff;border:3px solid #F3E6DA;border-radius:18px;padding:12px;font:inherit;font-size:clamp(16px,2vw,19px);min-height:60px;line-height:1.35;color:var(--ink);cursor:pointer;touch-action:manipulation;word-break:keep-all}
+.aiChoice.ok{background:#D6F4E7;border-color:#5CC9A0}
+.aiChoice.no{background:#FFE3E3;border-color:#FF7B7B;animation:memNo .35s}
+.aiChoice:disabled{cursor:default}
+.aiChoice.no:disabled{opacity:.7}
+.aiFb{min-height:1.6em;margin-top:10px;font-size:17px;text-align:center}
+.aiMore{display:block;margin:10px auto 0}
+.aiDots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.aiDots i{width:13px;height:13px;border-radius:50%;background:#EADFD5}
+.aiDots i.on{background:#5CC9A0}.aiDots i.cur{background:#FF9FB8}
+.aiDone{text-align:center;padding:16px;background:#D6F4E7;border-radius:20px;margin-top:10px;font-family:var(--display);font-size:20px}
+.aiAnimals{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}
+.aiCard{background:#fff;border-radius:18px;padding:10px;text-align:center;border:3px solid #F3E6DA}
+.aiCard svg{width:100%;max-width:120px;height:auto;display:block;margin:0 auto}
+.aiCard .num{font-family:var(--display);font-size:15px;color:#7D6C88}
+.aiCard .lb{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.aiCard .lb button{border-radius:12px;padding:8px 4px;font:inherit;font-size:16px;background:#fff;border:2px solid #F3E6DA;min-height:46px;cursor:pointer;touch-action:manipulation}
+.aiCard .lb button.sel-cat{background:#FFE1EA;border-color:#FF9FB8}
+.aiCard .lb button.sel-dog{background:#DCEEFF;border-color:#5AA8E6}
+.aiCard.right{border-color:#5CC9A0;background:#EEFBF5}.aiCard.wrong{border-color:#FF7B7B;background:#FFF0F0}
+.aiCard .ans{font-family:var(--display);font-size:17px;margin-top:6px;line-height:1.35}
+.aiCard .ans small{font-family:var(--body);font-size:13px;color:#7D6C88}
+.aiRobot{font-family:var(--emoji);font-size:54px;text-align:center;line-height:1}
+.aiRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.aiNums{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:10px}
+.aiNums button{background:#fff;border:3px solid #F3E6DA;border-radius:14px;font-family:var(--display);font-size:22px;min-height:54px;cursor:pointer;touch-action:manipulation}
+.aiNums button.ok{background:#D6F4E7;border-color:#5CC9A0}
+.aiLock{margin:0;text-align:center;color:#C0577A;font-family:var(--display);font-size:17px;min-height:1.5em}
+.aiNav{display:flex;justify-content:space-between;gap:12px}
+.aiNav .btn{flex:1;max-width:260px}
+.aiNav .btn.dim{opacity:.5}
+.aiExt{position:fixed;inset:0;z-index:200;background:#FFF8EF;display:flex;flex-direction:column}
+.aiExtBar{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#FFE1EA;flex-wrap:wrap}
+.aiExtBar b{font-family:var(--display);font-weight:400;font-size:18px}
+.aiExt iframe{flex:1;width:100%;border:0;background:#fff}
+.aiCard .lb button{white-space:nowrap}
+@media (max-width:560px){.aiNums{grid-template-columns:repeat(4,1fr)}.aiChoices.two{grid-template-columns:1fr}.aiCard .lb{grid-template-columns:1fr}}
+
 /* 랭킹판 · 별명 */
 .rankBoard{margin-top:clamp(18px,3vw,30px);background:#fff;border:3px solid color-mix(in srgb,var(--tc) 45%,#fff);border-radius:26px;padding:clamp(14px,2.4vw,22px);box-shadow:0 8px 22px color-mix(in srgb,var(--tc) 18%,transparent)}
-.rbHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.rbCup{font-family:var(--emoji);font-size:clamp(34px,5vw,48px);line-height:1}
-.rbTxt{flex:1;min-width:200px}
-.rbTxt h3{margin:0;font-size:clamp(20px,2.6vw,26px);word-break:keep-all}
-.rbTxt p{margin:2px 0 0;font-size:clamp(13px,1.6vw,15px);color:#5F4C7E;word-break:keep-all}
-.rbTxt b{font-family:var(--display);font-weight:400;color:color-mix(in srgb,var(--tc) 72%,#3B2A4A)}
-.rbGo{padding:8px 18px;font-size:17px}
+.rbHead{display:flex;align-items:center;gap:clamp(12px,2vw,22px);flex-wrap:wrap}
+.rbArt{flex:0 1 340px;min-width:220px;aspect-ratio:720/260;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:0 6px 16px rgba(60,30,110,.18);background:#F3E6FF}
+.rbArt img{display:block;width:100%;height:100%;object-fit:cover}
+.rbTxt{flex:1 1 220px;min-width:0}
+.rbTag{display:inline-block;background:linear-gradient(135deg,#2A2160,#4B3A9A);color:#FFE9A8;font-family:var(--display);font-size:14px;border-radius:999px;padding:3px 12px;box-shadow:inset 0 0 0 1px rgba(242,205,110,.6)}
+.rbTxt h3{margin:4px 0 0;font-size:clamp(22px,2.8vw,30px);word-break:keep-all}
+.rbTxt p{margin:2px 0 4px;font-size:clamp(14px,1.6vw,16px);color:#5F4C7E;word-break:keep-all}
+.rbStars{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:#5F4C7E}
+.rbStars b{color:#C98A00;font-weight:400;letter-spacing:-1px}
+.rbStars .lock{opacity:.6}
+.rbGo{padding:10px 22px;font-size:18px}
+.rbRankHead{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:clamp(14px,2vw,20px);padding-top:clamp(12px,2vw,18px);border-top:2px dashed #EADFF7}
+.rbRankHead b{font-family:var(--display);font-weight:400;font-size:clamp(19px,2.3vw,23px)}
+.rbRankHead small{font-size:13px;color:#5F4C7E}
+.rbCup{font-family:var(--emoji);font-size:28px;line-height:1}
+@media (max-width:560px){.rbArt{flex-basis:100%}.rbGo{width:100%}}
 .rbTabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 10px}
 .rbSeg{display:inline-flex;background:#F4EEFB;border-radius:999px;padding:3px}
 .rbSeg button,.rbRe{border:0;background:none;border-radius:999px;padding:6px 14px;font-family:var(--display);font-size:15px;color:#5F4C7E;cursor:pointer;min-height:36px;touch-action:manipulation}
@@ -921,7 +1015,13 @@ html{scroll-behavior:auto}
 .extFrame{display:block;width:100%;height:max(480px,calc(100vh - 170px));border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #EEE4FA}
 .extTip{font-size:15px;color:var(--ink2);padding:2px 4px}
 .extTip b{font-family:var(--display);font-weight:400;color:#6A4BE0}
-.chip.extOpen{text-decoration:none;font-size:15px}
+.chip.extOpen{text-decoration:none;font-size:15px;border:0;cursor:pointer;touch-action:manipulation}
+#stage.extBig{position:fixed;inset:0;z-index:90;margin:0;width:auto;max-width:none;overflow:auto;padding:10px 14px;background:linear-gradient(160deg,#FFE4F1,#EEE4FF 55%,#DFF1FF)}
+#stage.extBig .extFrame{height:calc(100dvh - 110px)}
+#stage:fullscreen{background:linear-gradient(160deg,#FFE4F1,#EEE4FF 55%,#DFF1FF);overflow:auto;padding:10px 14px;max-width:none}
+#stage:fullscreen .extFrame{height:calc(100vh - 110px)}
+#stage:-webkit-full-screen{background:linear-gradient(160deg,#FFE4F1,#EEE4FF 55%,#DFF1FF);overflow:auto;padding:10px 14px;max-width:none}
+#stage:-webkit-full-screen .extFrame{height:calc(100vh - 110px)}
 .sbody:has(.extFrame){padding:10px;gap:8px}
 .back{font-size:clamp(17px,2vw,20px)}
 /* 화면 자판 터치 */
@@ -1002,8 +1102,10 @@ html{scroll-behavior:auto}
   <a href="#town-move" class="vlink" data-sec="town-move" style="--tc:#4FAEF0"><b>2</b>쓱쓱 밀기</a>
   <a href="#town-key" class="vlink" data-sec="town-key" style="--tc:#2FB78E"><b>3</b>재미솔솔</a>
   <a href="#town-han" class="vlink" data-sec="town-han" style="--tc:#9A6CF0"><b>4</b>키캡</a>
+  <a href="#town-ai" class="vlink" data-sec="town-ai" style="--tc:#FF8A3D"><b>5</b>AI</a>
   <span class="vnav-r"><button class="pill" id="nickBtn" type="button" hidden>😺 <span>별명 정하기</span></button><span class="pill cheesePill" id="homeCheese" title="내 참치"><i>🐟</i><span>0</span></span><button class="pill" id="bgmBtn" type="button" aria-pressed="true">🎵 음악 켜짐</button><button class="pill" id="soundBtn" type="button" aria-pressed="true">🔊 소리 켜짐</button></span>
- </div></nav>
+ </div>
+ <div class="vsub" id="vsub" hidden><div class="vsub-in"></div></div></nav>
 
  <header class="vhero" id="top">
   <div class="vhero-txt">
@@ -1043,6 +1145,12 @@ html{scroll-behavior:auto}
  <section class="vtown" id="town-han" style="--tc:#9A6CF0;--tb:#EEE4FF" aria-labelledby="h-han"><div class="vtown-in">
   <div class="vtown-head"><div class="vtown-txt"><span class="vno">4</span><h2 id="h-han">키캡 놀이터</h2><div class="town-desc"><p>두벌식 자판으로 한글 글자를 쳐요.<br><span>ㄱ 자판 자리 · 📝 낱말 치기 · 🔢 숫자와 띄어쓰기</span></p><img class="vtown-cat" src="img/town4_left.webp" alt="" style="--ar:1.0942;--vt:.0091;--vh:.9635;--vl:.1306;--vr:.1"></div></div></div>
   <div class="cards" data-town="han"></div>
+ </div></section>
+
+ <section class="vtown" id="town-ai" style="--tc:#FF8A3D;--tb:#FFEBDC" aria-labelledby="h-ai"><div class="vtown-in">
+  <div class="vtown-head"><div class="vtown-txt"><span class="vno">5</span><h2 id="h-ai">AI 놀이터</h2><div class="town-desc"><p>냥냥이와 한 걸음씩 인공지능을 알아봐요.<br><span>🤖 AI란? · 🧠 기계 학습 · ✏️ 퀵 드로우 · 🎨 오토드로우</span></p><img class="vtown-cat" src="img/pose1.png" alt="" style="--ar:1;--vt:.0287;--vh:.9163;--vl:.0431;--vr:.0343"></div></div></div>
+  <div class="cards" data-town="ai"></div>
+  <div class="rankBoard" data-town="ai"></div>
  </div></section>
 
  <footer class="vfoot"><div class="teacher-area"><details><summary>선생님 안내 및 학습 기록 초기화</summary><p>클릭 톡톡 놀이터와 쓱쓱 밀기 놀이터는 화면을 만져요. 재미솔솔·키캡 놀이터는 키보드나 화면 자판으로 해요. 학습 기록은 이 브라우저에 저장됩니다.</p><button type="button" id="resetBtn">참치·스티커·단계 모두 지우기</button></details></div></footer>
@@ -1837,8 +1945,8 @@ const GAMES = [
     render();
   } },
 
-/* ---- 5-2. 대표 놀이: 엄마 아기 짝꿍 (메모리 카드) ---- */
-{ id: 'memory', town: 'click', title: '엄마 아기 짝꿍', skill: '톡 + 기억하기', color: 'var(--grape)', r: 1.3, isNew: true,
+/* ---- 5-2. 대표 놀이: 짝꿍 카드 (메모리 카드) ---- */
+{ id: 'memory', town: 'click', title: '짝꿍 카드', skill: '톡 + 기억하기', color: 'var(--grape)', r: 1.3, isNew: true, boss: true,   // boss: 카드 목록 대신 아래 마무리 게임(랭킹) 카드로 보여요
   desc: '우주 카드를 톡 뒤집어서 엄마 동물과 아기 동물 짝을 찾아요.',
   how: ['카드를 <b>톡</b> 누르면 뒤집혀요. 한 번에 두 장까지 볼 수 있어요.', '엄마 동물과 <b>아기 동물</b>이 짝이에요. 올챙이 ↔ 개구리처럼요!', '짝이 아니면 다시 덮여요. 어디에 있었는지 잘 기억해요.'],
   levels: [['짝 6쌍', '처음에 3초 동안 카드를 보여 줘요'], ['짝 8쌍', '미리 보기 없이 16장']],
@@ -2454,7 +2562,7 @@ const GAMES = [
     });
   } },
 
-/* ---- 15-3. 바깥 놀이: 강치와 독도 (새 탭에서 열려요) ---- */
+/* ---- 15-3. 바깥 놀이: 강치와 독도 (놀이터 화면 안 액자에서 열려요) ---- */
 { id: 'dokdo', town: 'key', title: '강치와 독도', skill: '방향키 탐험', color: 'var(--rain)', r: -1, isNew: true,
   link: 'https://dokdoday.firebaseapp.com/game',
   desc: '방향키로 강치를 움직여 독도 바다를 헤엄쳐요. 태블릿은 화면의 「움직이기」 동그라미를 손가락으로 끌어요.',
@@ -2647,7 +2755,240 @@ const GAMES = [
     };
     check();
   } },
+
+/* ---- 5. AI 놀이터: 단원마다 슬라이드 수업 (aiLesson), 마무리는 AI 박사 퀴즈 ---- */
+{ id: 'aiwhat', town: 'ai', title: '인공지능이란?', skill: 'AI 알아보기', color: 'var(--pink)', r: -1.2, isNew: true,
+  desc: '우리 곁에 숨어 있는 AI를 찾아요. AI일까, 아닐까?',
+  how: ['냥냥이 설명을 읽고 <b>다음 ▶</b>을 눌러요.', '<b>미션</b>을 해결해야 다음 장으로 갈 수 있어요.', '끝까지 가면 탐험 완료!'],
+  run(c) { aiLesson(c, 0); } },
+{ id: 'ailearn', town: 'ai', title: '기계는 어떻게 배울까?', skill: '데이터 · 학습', color: 'var(--teal)', r: 1.1, isNew: true,
+  desc: '로봇에게 고양이와 강아지를 가르치고 시험해 봐요.',
+  how: ['그림마다 <b>고양이</b>인지 <b>강아지</b>인지 로봇에게 알려 줘요.', '로봇이 처음 보는 그림을 맞히는지 시험해요.', '틀리게 가르치면 로봇도 틀려요!'],
+  run(c) { aiLesson(c, 1); } },
+{ id: 'aiqd', town: 'ai', title: 'Quick, Draw! 체험', skill: 'AI가 맞혀요', color: 'var(--lilac)', r: -0.9, isNew: true,
+  desc: '내가 그린 그림을 AI가 20초 안에 맞혀요.',
+  how: ['Quick, Draw!는 <b>새 탭</b>에서 열려요.', '다 그렸으면 그 탭을 닫고 돌아와요.', 'AI가 몇 개 맞혔는지 골라요.'],
+  run(c) { aiLesson(c, 2); } },
+{ id: 'aiad', town: 'ai', title: 'AutoDraw 체험', skill: 'AI가 도와요', color: 'var(--sky)', r: 1.3, isNew: true,
+  desc: '대충 그리면 AI가 멋진 그림을 추천해 줘요.',
+  how: ['AutoDraw는 놀이터 화면 안에서 열려요.', '다 그렸으면 위쪽 <b>← 수업으로 돌아가기</b>를 눌러요.', 'AI를 바르게 쓰는 법도 알아봐요.'],
+  run(c) { aiLesson(c, 3); } },
+{ id: 'aiquiz', town: 'ai', title: 'AI 박사 퀴즈', skill: 'AI 정리', color: 'var(--sun)', r: 1, isNew: true, boss: true,
+  desc: 'AI 놀이터에서 배운 것을 8문제로 정리해요. 실수 없이 빨리 풀면 랭킹에 올라가요!',
+  how: ['문제를 읽고 알맞은 답을 <b>톡</b> 눌러요.', '틀리면 다시 고를 수 있지만 <b>실수</b>로 세어져요.', '8문제를 다 풀면 실수와 걸린 시간으로 랭킹에 올라가요!'],
+  run(c) {
+    const N = AI_QUIZ.length, Q = shuffle(AI_QUIZ).map(q => ({ ...q, order: shuffle(q.choices.map((_, k) => k)) }));
+    let i = 0, clicks = 0, wrong = 0; const t0 = performance.now();
+    const say = sayBox('문제를 읽고 알맞은 답을 <b>톡</b> 눌러요!'), card = el('div', 'aiWrap');
+    c.body.append(say, card);
+    const hud = () => c.hud(chip('❓', `${Math.min(i + 1, N)} / ${N}`) + chip('❌', `실수 ${wrong}`) + chip('⏱', `${secs(t0)}초`)); hud(); c.every(hud, 500);
+    const render = () => {
+      const it = Q[i];
+      card.innerHTML = `<div class="aiSlide in"><div class="aiQ"><div class="e">${it.e}</div><div class="q">${it.q}</div><div class="aiChoices"></div><div class="aiFb" aria-live="polite"></div></div>
+        <div class="aiDots">${Q.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div></div>`;
+      const ch = card.querySelector('.aiChoices'), fb = card.querySelector('.aiFb'); let solved = false;
+      it.order.forEach(k => {
+        const b = el('button', 'aiChoice', it.choices[k]); b.type = 'button';
+        b.addEventListener('click', () => {
+          if (solved || b.disabled || !c.alive) return; clicks++;
+          if (k === it.ans) {
+            solved = true; b.classList.add('ok'); sfx.ok(); fb.innerHTML = '⭕ 정답!'; ch.querySelectorAll('button').forEach(x => x.disabled = true);
+            c.later(() => { i++; hud(); if (i < N) render(); else {
+              c.rank = { town: 'ai', game: 'aiquiz', level: 0, tries: clicks, sec: Math.round((performance.now() - t0) / 100) / 10 };
+              c.done(wrong === 0 ? 3 : wrong <= 2 ? 2 : 1, `${N}문제를 실수 ${wrong}번, ${secs(t0)}초 만에 모두 풀었어요!`); } }, 800);
+          } else { wrong++; hud(); b.disabled = true; b.classList.add('no'); sfx.bad(); fb.innerHTML = '🤔 다시 생각해 볼까?'; }
+        });
+        ch.append(b);
+      });
+    };
+    render();
+  } },
 ];
+
+/* ================= AI 놀이터 수업 ================= */
+const aiS = () => DATA.ai || (DATA.ai = { labels: [], qd: null });
+const aiSay = (t, cl) => `<div class="aiSay"><img src="img/nyang_1.png" alt=""><div class="aiBub ${cl || ''}">${t}</div></div>`;
+const aiNick = () => escH(DATA.nick || '탐험대원');
+const AI_FUR = ['#ffd7a8', '#d9d9d9', '#c9a27e', '#fff3d6', '#b8b8c8'];
+function aiAnimal(a) {
+  const c = AI_FUR[a.color]; let s = '<svg viewBox="0 0 120 110" role="img" aria-label="동물 그림">';
+  if (a.ears === 'pointy') s += `<path d="M24 46 L30 8 L54 30 Z" fill="${c}" stroke="#4a3b52" stroke-width="3" stroke-linejoin="round"/><path d="M96 46 L90 8 L66 30 Z" fill="${c}" stroke="#4a3b52" stroke-width="3" stroke-linejoin="round"/>`;
+  s += `<ellipse cx="60" cy="62" rx="40" ry="36" fill="${c}" stroke="#4a3b52" stroke-width="3"/>`;
+  if (a.ears === 'floppy') s += '<ellipse cx="22" cy="54" rx="11" ry="24" transform="rotate(18 22 54)" fill="#8a6a55" stroke="#4a3b52" stroke-width="3"/><ellipse cx="98" cy="54" rx="11" ry="24" transform="rotate(-18 98 54)" fill="#8a6a55" stroke="#4a3b52" stroke-width="3"/>';
+  s += '<circle cx="45" cy="55" r="5" fill="#4a3b52"/><circle cx="75" cy="55" r="5" fill="#4a3b52"/>';
+  s += a.nose === 'big' ? '<ellipse cx="60" cy="70" rx="9" ry="6" fill="#4a3b52"/>' : '<path d="M55 66 h10 l-5 5 z" fill="#e07a95"/>';
+  if (a.tongue) s += '<path d="M54 80 q6 14 12 0 z" fill="#ff8fa8" stroke="#4a3b52" stroke-width="2"/>';
+  s += '<path d="M50 77 q5 5 10 0 q5 5 10 0" stroke="#4a3b52" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+  if (a.whisk) s += '<g stroke="#4a3b52" stroke-width="2" stroke-linecap="round"><path d="M28 66 h-18"/><path d="M28 72 l-16 5"/><path d="M92 66 h18"/><path d="M92 72 l16 5"/></g>';
+  return s + '</svg>';
+}
+const aiMk = (type, color) => type === 'cat' ? { type, ears: 'pointy', nose: 'small', tongue: false, whisk: true, color } : { type, ears: 'floppy', nose: 'big', tongue: true, whisk: false, color };
+const AI_TRAIN = [aiMk('cat', 0), aiMk('dog', 1), aiMk('dog', 0), aiMk('cat', 2), aiMk('cat', 4), aiMk('dog', 3)];
+const AI_TEST = [aiMk('dog', 1), aiMk('cat', 0), aiMk('cat', 2), aiMk('dog', 3)];   // 가르친 그림과 색이 같아서, 잘못 가르치면 로봇도 그대로 틀려요
+const aiDist = (a, b) => (a.ears !== b.ears) + (a.nose !== b.nose) + (a.tongue !== b.tongue) + (a.whisk !== b.whisk) + (a.color !== b.color ? 1 : 0);
+function aiPredict(x, labels) {
+  let best = 1e9, near = []; const votes = { cat: 0, dog: 0 };
+  AI_TRAIN.forEach((t, i) => { if (!labels[i]) return; const d = aiDist(x, t); if (d < best) { best = d; near = [i]; } else if (d === best) near.push(i); });
+  near.forEach(i => votes[labels[i]]++);
+  if (!near.length) return { label: null, near };
+  return { label: votes.cat === votes.dog ? '?' : votes.cat > votes.dog ? 'cat' : 'dog', near };
+}
+const AI_NAME = { cat: '고양이 🐱', dog: '강아지 🐶' };
+// 한 문제씩 푸는 선택형 미션
+function aiMission(box, items, onDone, doneText) {
+  let i = 0;
+  const render = () => {
+    if (i >= items.length) { box.innerHTML = `<div class="aiDone">🎉 미션 성공! ${doneText || ''}</div>`; onDone(); return; }
+    const it = items[i];
+    box.innerHTML = `<div class="aiQ">${it.e ? `<div class="e">${it.e}</div>` : ''}<div class="q">${it.q}</div><div class="aiChoices${it.choices.length === 2 ? ' two' : ''}"></div><div class="aiFb" aria-live="polite"></div></div>${items.length > 1 ? `<div class="aiDots">${items.map((_, k) => `<i class="${k < i ? 'on' : k === i ? 'cur' : ''}"></i>`).join('')}</div>` : ''}`;
+    const ch = box.querySelector('.aiChoices'), fb = box.querySelector('.aiFb');
+    it.choices.forEach((t, k) => {
+      const b = el('button', 'aiChoice', t); b.type = 'button';
+      b.addEventListener('click', () => {
+        if (b.classList.contains('ok')) return;
+        if (k === it.ans) {
+          b.classList.add('ok'); sfx.ok(); fb.innerHTML = `⭕ 정답! ${it.why || ''}`; ch.querySelectorAll('button').forEach(x => x.disabled = true);
+          const nb = el('button', 'btn primary aiMore', i + 1 < items.length ? '다음 문제 ▶' : '미션 완료 ✨'); nb.type = 'button';
+          nb.addEventListener('click', () => { i++; render(); }); fb.append(nb);
+        } else { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); sfx.bad(); fb.innerHTML = `🤔 다시 생각해 볼까? ${it.hint || ''}`; }
+      });
+      ch.append(b);
+    });
+  };
+  render();
+}
+// AutoDraw처럼 액자에 넣을 수 있는 사이트는 놀이터 화면 안에서 열어요 (← 수업으로 돌아가기)
+function aiExt(c, url, title, onClose) {
+  const w = el('div', 'aiExt', `<div class="aiExtBar"><button type="button" class="btn primary">← 수업으로 돌아가기</button><b>${title}</b></div><iframe title="${title}" allow="clipboard-write" src="${url}"></iframe>`);
+  document.body.append(w); document.body.style.overflow = 'hidden';
+  const close = () => { if (!w.isConnected) return; w.remove(); document.body.style.overflow = ''; };
+  w.querySelector('button').addEventListener('click', () => { close(); if (onClose) onClose(); });
+  c.stops.push(close);
+}
+const AI_UNITS = [
+ { title: '인공지능이란?', slides: [
+  { html: () => `<span class="aiTag">1단원</span><h2>안녕, ${aiNick()}!</h2>${aiSay('나는 냥냥이야! 오늘은 같이 <b>인공지능</b> 나라를 탐험해 볼 거야. 🐾')}${aiSay('인공지능은 영어로 <b>Artificial Intelligence</b>, 줄여서 <b>AI(에이아이)</b>라고 불러.', 'mint')}<p class="aiNote">💡 <b>미션</b>을 해결하면 다음으로 갈 수 있어요!</p>` },
+  { html: () => `<h2>인공지능은 무엇일까?</h2><p>사람은 눈으로 보고, 귀로 듣고, 말하고, 생각해서 결정해요.<br><b>인공지능</b>은 이런 일을 <b>컴퓨터도 할 수 있게 만든 기술</b>이에요.</p>
+    <div class="aiGrid"><div class="aiTile"><div class="e">👀</div><b>보기</b><span>사진 속 고양이를 알아봐요</span></div><div class="aiTile"><div class="e">👂</div><b>듣기</b><span>내 목소리를 글자로 바꿔요</span></div><div class="aiTile"><div class="e">💬</div><b>말하기</b><span>질문에 대답해요</span></div><div class="aiTile"><div class="e">🤔</div><b>판단하기</b><span>무엇이 좋을지 골라요</span></div></div>` },
+  { html: () => `<h2>우리 곁의 AI 친구들</h2><p>AI는 생각보다 가까이 있어요. 본 적 있나요?</p>
+    <div class="aiGrid"><div class="aiTile"><div class="e">🗣️</div><b>음성 비서</b><span>"오늘 날씨 알려 줘!" 하면 대답해요</span></div><div class="aiTile"><div class="e">📺</div><b>영상 추천</b><span>내가 좋아할 만한 영상을 골라 줘요</span></div><div class="aiTile"><div class="e">🌏</div><b>번역기</b><span>한국어를 다른 나라 말로 바꿔요</span></div><div class="aiTile"><div class="e">🧹</div><b>로봇 청소기</b><span>장애물을 피해 길을 찾아요</span></div><div class="aiTile"><div class="e">📷</div><b>사진 앱</b><span>같은 얼굴끼리 모아 줘요</span></div><div class="aiTile"><div class="e">🚗</div><b>자율주행차</b><span>스스로 보고 운전해요</span></div></div>` },
+  { mission: true, html: () => '<span class="aiTag m">미션 1</span><h2>AI일까, 아닐까?</h2><p>스스로 배우고 판단하면 <b>AI</b>, 정해진 대로만 움직이면 <b>AI가 아니에요</b>.</p><div class="mbox"></div>',
+    run: (box, done) => aiMission(box.querySelector('.mbox'), [
+      { e: '🗣️', q: '말로 물어보면 대답해 주는 스피커', choices: ['🤖 AI 맞아요', '🔧 AI 아니에요'], ans: 0, why: '내 말을 알아듣고 알맞은 대답을 찾아요.' },
+      { e: '🔦', q: '버튼을 누르면 켜지는 손전등', choices: ['🤖 AI 맞아요', '🔧 AI 아니에요'], ans: 1, why: '누르면 켜지고, 또 누르면 꺼질 뿐이에요.', hint: '손전등이 스스로 생각할까요?' },
+      { e: '🌏', q: '한국어를 영어로 바꿔 주는 번역 앱', choices: ['🤖 AI 맞아요', '🔧 AI 아니에요'], ans: 0, why: '아주 많은 문장을 보고 배워서 번역해요.' },
+      { e: '🧮', q: '숫자를 누르면 답을 알려 주는 계산기', choices: ['🤖 AI 맞아요', '🔧 AI 아니에요'], ans: 1, why: '정해진 계산 규칙대로만 움직여요. 새로 배우지 않아요.', hint: '계산기는 정해진 규칙만 따라요.' },
+      { e: '📺', q: '내가 본 영상을 보고 다음 영상을 추천해 주는 앱', choices: ['🤖 AI 맞아요', '🔧 AI 아니에요'], ans: 0, why: '내가 좋아하는 것을 배워서 골라 줘요.' },
+      { e: '⏰', q: '아침 7시에 울리도록 맞춰 둔 알람 시계', choices: ['🤖 AI 맞아요', '🔧 AI 아니에요'], ans: 1, why: '사람이 정한 시간에 울릴 뿐이에요.', hint: '시계가 시간을 스스로 정했나요?' },
+    ], done, 'AI 탐정이 되었어요!') },
+  { html: () => `<h2>정리해 볼까?</h2>${aiSay('AI는 <b>많은 예시를 보고 스스로 규칙을 찾아내는</b> 똑똑한 프로그램이야.')}${aiSay('손전등이나 계산기처럼 <b>정해진 대로만</b> 움직이는 기계와는 달라!', 'mint')}${aiSay('그럼 AI는 <b>어떻게 배울까?</b> 다음 놀이에서 직접 가르쳐 보자! 🧠', 'lav')}` },
+ ] },
+ { title: '기계는 어떻게 배울까?', slides: [
+  { html: () => `<span class="aiTag">2단원</span><h2>AI가 배우는 3단계</h2><div class="aiFlow"><div class="aiTile"><div class="e">📚</div><b>① 데이터</b><span>예시를 아주 많이 모아요<br>(사진, 글, 소리…)</span></div><div class="arr">➜</div><div class="aiTile"><div class="e">🏋️</div><b>② 학습</b><span>예시 속에서<br>공통점과 규칙을 찾아요</span></div><div class="arr">➜</div><div class="aiTile"><div class="e">🔮</div><b>③ 예측</b><span>처음 보는 것도<br>"이건 ○○ 같아!" 맞혀요</span></div></div>${aiSay('아기도 고양이를 여러 번 보면 "냐옹이다!" 하고 알아보지? AI도 비슷해!')}` },
+  { mission: true, html: () => '<span class="aiTag m">미션 2</span><h2>로봇 선생님이 되어 보자!</h2><p>🤖 로봇은 아직 아무것도 몰라요. 그림마다 <b>고양이</b>인지 <b>강아지</b>인지 알려 주세요. 이것이 로봇의 <b>데이터</b>예요!</p><p class="aiNote">🔍 힌트: 귀 모양, 코, 수염, 혀를 잘 살펴봐요.</p><div class="aiAnimals tr"></div><div class="aiFb trFb"></div>',
+    run: (box, done) => {
+      const S = aiS(), grid = box.querySelector('.tr'), fb = box.querySelector('.trFb');
+      const check = () => { const n = S.labels.filter(Boolean).length; fb.textContent = n < AI_TRAIN.length ? `가르친 그림: ${n} / ${AI_TRAIN.length}` : '✅ 다 가르쳤어요! 이제 로봇을 시험해 봐요.'; if (n === AI_TRAIN.length) done(); };
+      AI_TRAIN.forEach((a, i) => {
+        const cd = el('div', 'aiCard', `<div class="num">${i + 1}번</div>${aiAnimal(a)}<div class="lb"><button type="button" data-v="cat">🐱 고양이</button><button type="button" data-v="dog">🐶 강아지</button></div>`);
+        const paint = () => cd.querySelectorAll('button').forEach(b => { b.className = S.labels[i] === b.dataset.v ? 'sel-' + b.dataset.v : ''; b.setAttribute('aria-pressed', S.labels[i] === b.dataset.v); });
+        cd.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { S.labels[i] = b.dataset.v; persist(); paint(); sfx.tick(); check(); }));
+        paint(); grid.append(cd);
+      });
+      check();
+    } },
+  { mission: true, html: () => '<span class="aiTag m">미션 3</span><h2>로봇아, 맞혀 봐!</h2><p>로봇이 <b>처음 보는</b> 그림이에요. 배운 데이터로 맞힐 수 있을까요?</p><div class="aiRobot" aria-hidden="true">🤖</div><div class="aiRow"><button class="btn primary tst" type="button">🔮 로봇아, 맞혀 봐!</button></div><div class="aiAnimals te"></div><div class="teRes"></div>',
+    run: (box, done, redo, c) => {
+      const S = aiS(), grid = box.querySelector('.te'), btn = box.querySelector('.tst');
+      if (S.labels.filter(Boolean).length < AI_TRAIN.length) { grid.innerHTML = '<p class="aiNote">먼저 앞 화면에서 로봇을 다 가르쳐 주세요! (◀ 이전)</p>'; btn.disabled = true; return; }
+      AI_TEST.forEach((a, i) => grid.append(el('div', 'aiCard', `<div class="num">새 그림 ${i + 1}</div>${aiAnimal(a)}<div class="ans">❓</div>`)));
+      btn.addEventListener('click', () => {
+        const cards = grid.querySelectorAll('.aiCard'); let right = 0; btn.disabled = true;
+        AI_TEST.forEach((a, i) => c.later(() => {
+          const p = aiPredict(a, S.labels), ok = p.label === a.type; if (ok) right++;
+          cards[i].classList.add(ok ? 'right' : 'wrong'); ok ? sfx.ok() : sfx.bad();
+          cards[i].querySelector('.ans').innerHTML = `${p.label === '?' ? '🤖 잘 모르겠어요…' : '🤖 ' + AI_NAME[p.label] + '!'}<br><small>닮은 그림: ${p.near.map(k => (k + 1) + '번').join(', ')}</small><br>${ok ? '⭕ 맞았어요' : '❌ 틀렸어요'}`;
+          if (i === AI_TEST.length - 1) {
+            const res = box.querySelector('.teRes');
+            res.innerHTML = `<div class="aiDone">${right === AI_TEST.length ? '🎉 로봇이 4개 모두 맞혔어요! 선생님이 잘 가르쳐 줬구나!' : `😿 로봇이 ${AI_TEST.length}개 중 ${right}개만 맞혔어요. 가르칠 때 <b>틀린 답</b>이 있었나 봐요! ◀ 이전으로 가서 고쳐 보고 다시 시험해도 좋아요.`}</div>`;
+            const again = el('button', 'btn ghost aiMore', '🔁 다시 시험하기'); again.type = 'button'; again.addEventListener('click', redo); res.append(again);
+            done();
+          }
+        }, 500 * (i + 1)));
+      });
+    } },
+  { html: () => `<h2>데이터가 왜 중요할까?</h2><div class="aiGrid"><div class="aiTile"><div class="e">👍</div><b>좋은 데이터가 많으면</b><span>AI가 더 잘 맞혀요</span></div><div class="aiTile"><div class="e">🙅</div><b>틀린 데이터를 주면</b><span>AI도 틀린 걸 배워요</span></div><div class="aiTile"><div class="e">⚖️</div><b>한쪽만 보여 주면</b><span>AI가 한쪽으로 치우쳐요</span></div></div>${aiSay('AI가 똑똑한지는 <b>무엇을 보고 배웠는지</b>에 달려 있어. 그래서 데이터를 만드는 사람의 역할이 중요해!')}` },
+  { mission: true, html: () => '<span class="aiTag m">미션 4</span><h2>생각 퀴즈</h2><div class="mbox"></div>',
+    run: (box, done) => aiMission(box.querySelector('.mbox'), [
+      { e: '🐶🐶🐶', q: '로봇에게 강아지 사진만 100장 보여 주고, 고양이 사진은 하나도 안 보여 줬어요. 로봇에게 고양이 사진을 보여 주면?', choices: ['고양이를 처음 봐서 강아지라고 말할 수도 있어요', '고양이라고 정확히 맞혀요', '로봇이 화를 내요'], ans: 0, why: '배운 적 없는 것은 AI도 잘 몰라요. 골고루 보여 주는 게 중요해요!' },
+    ], done) },
+ ] },
+ { title: 'Quick, Draw! 체험', slides: [
+  { html: () => `<span class="aiTag">3단원</span><h2>Quick, Draw!는 어떤 놀이일까?</h2>${aiSay('<b>Quick, Draw!(퀵 드로우)</b>는 구글이 만든 그림 맞히기 놀이야. 내가 그림을 그리면 <b>AI가 20초 안에</b> 무엇인지 맞혀!')}${aiSay('AI는 전 세계 사람들이 그린 <b>아주 많은 그림(데이터)</b>을 보고 배웠대. 앞에서 배운 것과 똑같지?', 'mint')}` },
+  { html: () => `<h2>이렇게 해요</h2><ol class="aiSteps"><li>다음 화면에서 <b>Quick, Draw! 하러 가기</b> 버튼을 눌러요.</li><li>새 화면에서 <b>시작하기(Let's Draw!)</b> 버튼을 눌러요.</li><li>화면에 나온 낱말을 손가락이나 마우스로 <b>빨리 그려요</b>. AI가 말로 맞혀요! 🔊</li><li>6개를 다 그리면 결과를 보고, <b>AI가 몇 개 맞혔는지</b> 기억해요.</li></ol><p class="aiNote">🚪 <b>돌아오는 방법:</b> Quick, Draw!는 새 탭에서 열려요. 다 했으면 그 탭의 <b>✕(닫기)</b>를 누르면 이 화면으로 돌아와요.</p>` },
+  { mission: true, html: () => '<span class="aiTag m">미션 5</span><h2>Quick, Draw! 도전!</h2><div class="aiRow"><button class="btn primary qdGo" type="button">✏️ Quick, Draw! 하러 가기</button></div><p class="aiNote" style="text-align:center">다 그렸으면 그 탭을 닫고 돌아와서 아래 질문에 답해요.</p><div class="aiQ"><div class="q">AI가 내 그림을 몇 개 맞혔나요?</div><div class="aiNums"></div><div class="aiFb qdFb"></div></div>',
+    run: (box, done) => {
+      const S = aiS(), nums = box.querySelector('.aiNums'), fb = box.querySelector('.qdFb');
+      box.querySelector('.qdGo').addEventListener('click', () => { window.open('https://quickdraw.withgoogle.com/', '_blank', 'noopener'); toast('새 탭이 열렸어요! 다 하면 그 탭을 닫고 돌아와요 🐾'); });
+      for (let n = 0; n <= 6; n++) {
+        const b = el('button', S.qd === n ? 'ok' : '', String(n)); b.type = 'button'; b.setAttribute('aria-label', n + '개');
+        b.addEventListener('click', () => { S.qd = n; persist(); nums.querySelectorAll('button').forEach(x => x.classList.remove('ok')); b.classList.add('ok'); sfx.ok();
+          fb.innerHTML = n >= 4 ? `와! AI가 ${n}개나 맞혔네요. 그림 솜씨 최고! 🎨` : n >= 1 ? `AI가 ${n}개를 맞혔어요. 어려운 그림도 있었죠? 🙂` : 'AI가 하나도 못 맞혔어요! AI도 모르는 게 있네요. 😹'; done(); });
+        nums.append(b);
+      }
+      if (S.qd != null) { fb.textContent = `이미 답했어요: ${S.qd}개`; done(); }
+    } },
+  { mission: true, html: () => '<span class="aiTag m">미션 6</span><h2>생각 퀴즈</h2><div class="mbox"></div>',
+    run: (box, done) => aiMission(box.querySelector('.mbox'), [
+      { e: '🤔', q: 'AI가 내 그림을 맞히지 <b>못했다면</b>, 그 까닭은 무엇일까요?', choices: ['AI가 배운 그림들과 내 그림이 많이 달라서', 'AI가 심술이 나서', 'AI가 졸려서'], ans: 0, why: 'AI는 배운 데이터와 비슷한 것만 잘 알아봐요.' },
+    ], done) },
+ ] },
+ { title: 'AutoDraw 체험', slides: [
+  { html: () => `<span class="aiTag">4단원</span><h2>AutoDraw는 무엇일까?</h2>${aiSay('<b>AutoDraw(오토드로우)</b>는 내가 쓱쓱 대충 그리면, AI가 <b>"혹시 이걸 그리려고 했니?"</b> 하고 멋진 그림을 추천해 주는 그림판이야!', 'sky')}${aiSay('Quick, Draw!는 AI가 <b>맞히는</b> 놀이였다면, AutoDraw는 AI가 그림 그리기를 <b>도와주는</b> 놀이야.', 'lav')}` },
+  { html: () => `<h2>이렇게 해요</h2><ol class="aiSteps"><li>다음 화면에서 <b>AutoDraw 열기</b> 버튼을 눌러요. (처음 화면이 나오면 <b>Start Drawing</b>을 눌러요)</li><li>왼쪽 도구에서 <b>별이 달린 연필(AutoDraw)</b>을 골라요.</li><li>그리고 싶은 것을 대충 그려요. 위쪽에 <b>AI의 추천 그림</b>이 나와요.</li><li>마음에 드는 그림을 콕 누르면 바뀌어요! 색칠도 해 봐요. 🖍️</li></ol>` },
+  { mission: true, html: () => '<span class="aiTag m">미션 7</span><h2>AutoDraw로 그림 그리기</h2><p>AutoDraw로 나만의 그림을 하나 완성해 보세요. 돌아오면 다음으로 갈 수 있어요!</p><div class="aiRow"><button class="btn primary adGo" type="button">🎨 AutoDraw 열기</button></div><div class="adRes"></div>',
+    run: (box, done, redo, c) => box.querySelector('.adGo').addEventListener('click', () => aiExt(c, 'https://www.autodraw.com/', '🎨 AutoDraw', () => { box.querySelector('.adRes').innerHTML = '<div class="aiDone">🎉 그림 완성! 다음 ▶ 을 눌러요.</div>'; done(); })) },
+  { mission: true, html: () => '<span class="aiTag m">미션 8</span><h2>생각 퀴즈</h2><div class="mbox"></div>',
+    run: (box, done) => aiMission(box.querySelector('.mbox'), [
+      { e: '🖍️', q: 'AutoDraw의 AI는 어떻게 내 그림이 무엇인지 알아챘을까요?', choices: ['많은 그림 데이터로 배워서 비슷한 모양을 찾았어요', '내 마음을 몰래 읽었어요', '아무거나 골랐어요'], ans: 0, why: '이것도 데이터 → 학습 → 예측이에요!' },
+    ], done) },
+  { html: () => `<h2>AI는 나를 돕는 도구</h2>${aiSay('AI는 그림도 도와주고, 번역도 해 주는 고마운 도구야.')}${aiSay('하지만 AI도 <b>틀릴 때가 있어</b>. 그래서 AI의 답이 맞는지 <b>한 번 더 생각해 보는 것</b>이 중요해!', 'mint')}${aiSay('그리고 AI에게는 <b>내 이름, 주소, 전화번호</b> 같은 개인 정보를 알려 주지 않아요. 🔒', 'lav')}<p class="aiNote">🏁 다 배웠으면 AI 놀이터 아래 <b>마무리 게임 「AI 박사 퀴즈」</b>에 도전해 봐요!</p>` },
+ ] },
+];
+const AI_QUIZ = [
+  { e: '🤖', q: '인공지능(AI)은 무엇일까요?', choices: ['사람처럼 보고, 듣고, 판단하는 일을 컴퓨터가 하게 하는 기술', '컴퓨터 안에 사람이 숨어 있는 것', '전기로 움직이는 모든 기계'], ans: 0 },
+  { e: '🗣️', q: '다음 중 AI가 들어 있는 것은?', choices: ['말로 물으면 대답하는 스피커', '버튼을 누르면 켜지는 손전등', '태엽을 감으면 걷는 장난감'], ans: 0 },
+  { e: '🧠', q: 'AI가 배우는 순서로 알맞은 것은?', choices: ['예측 → 데이터 → 학습', '데이터 → 학습 → 예측', '학습 → 예측 → 데이터'], ans: 1 },
+  { e: '🙅', q: '로봇에게 틀린 답을 가르치면 어떻게 될까요?', choices: ['로봇이 알아서 고쳐요', '아무 일도 없어요', '로봇도 틀린 답을 말해요'], ans: 2 },
+  { e: '⚖️', q: 'AI를 잘 가르치려면 데이터를 어떻게 모아야 할까요?', choices: ['한 가지만 많이 모아요', '여러 가지를 골고루 모아요', '아무것도 안 모아요'], ans: 1 },
+  { e: '✏️', q: 'Quick, Draw!의 AI가 그림을 맞힐 수 있는 까닭은?', choices: ['많은 사람들이 그린 그림을 보고 배워서', '내 마음을 읽어서', '운이 좋아서'], ans: 0 },
+  { e: '🎨', q: 'AutoDraw의 AI는 무엇을 해 줄까요?', choices: ['내 그림을 보고 비슷한 멋진 그림을 추천해요', '내 숙제를 대신 해요', '내 그림을 몰래 지워요'], ans: 0 },
+  { e: '🔒', q: 'AI를 쓸 때 바른 태도는 무엇일까요?', choices: ['AI의 말은 무조건 맞다고 믿어요', '내 이름과 주소를 AI에게 알려 줘요', 'AI의 답이 맞는지 한 번 더 생각해요'], ans: 2 },
+];
+function aiLesson(c, u) {
+  const U = AI_UNITS[u];
+  const wrap = el('div', 'aiWrap', `<div class="aiProg"><div class="aiBar"><i></i></div><span class="aiN"></span></div><div class="aiSlide" aria-live="polite"></div><p class="aiLock"></p>
+    <div class="aiNav"><button type="button" class="btn ghost aiPrev">◀ 이전</button><button type="button" class="btn primary aiNext">다음 ▶</button></div>`);
+  c.body.append(wrap);
+  const q = s => wrap.querySelector(s); let s = 0, ok = false;
+  const last = () => s === U.slides.length - 1;
+  const nav = () => { q('.aiPrev').style.visibility = s ? 'visible' : 'hidden'; const n = q('.aiNext'); n.textContent = last() ? '탐험 완료! ✅' : '다음 ▶'; n.classList.toggle('dim', !ok); };
+  const show = i => {
+    s = i; const sl = U.slides[s], box = q('.aiSlide');
+    q('.aiBar i').style.width = ((s + 1) / U.slides.length * 100) + '%'; q('.aiN').textContent = `${s + 1} / ${U.slides.length}`;
+    box.innerHTML = sl.html(); box.classList.remove('in'); void box.offsetWidth; box.classList.add('in');
+    q('.aiLock').textContent = ''; ok = !sl.mission;
+    if (sl.run) sl.run(box, () => { if (!c.alive) return; ok = true; q('.aiLock').textContent = ''; nav(); }, () => show(s), c);
+    nav(); c.hud(chip('📖', `${s + 1} / ${U.slides.length}`)); window.scrollTo(0, 0);
+  };
+  q('.aiNext').addEventListener('click', () => {
+    if (!ok) { q('.aiLock').textContent = '🔒 위의 미션을 먼저 해결해야 다음으로 갈 수 있어요!'; sfx.bad(); return; }
+    sfx.tick(); if (!last()) show(s + 1); else c.done(3, `「${U.title}」 탐험을 마쳤어요!`);
+  });
+  q('.aiPrev').addEventListener('click', () => { if (s) { sfx.tick(); show(s - 1); } });
+  c.key = (e, code) => { if (document.querySelector('.aiExt')) return; if (code === 'ArrowRight') q('.aiNext').click(); else if (code === 'ArrowLeft') q('.aiPrev').click(); };
+  show(0);
+}
 
 /* ================= wheel journey engine ================= */
 function journey(c, kind) {
@@ -3294,15 +3635,28 @@ function openLink(g) {
   stopGame(); curGame = g; overlay.hidden = true;
   home.hidden = true; stage.hidden = false; window.scrollTo(0, 0); paintCheese();
   $('#sTitle').textContent = g.title; $('#sSkill').textContent = g.skill; $('#sLv').hidden = true;
-  hudEl.innerHTML = `<a class="chip extOpen" href="${g.link}" target="_blank" rel="noopener">↗ 새 창으로 크게</a>`;
+  // 새 탭 대신 "크게 보기": 놀이터 화면째로 전체 화면이 되어서 위쪽 ← 놀이터로 버튼이 늘 보여요
+  // 전체 화면이 안 되는 기기(아이폰 등)에서는 놀이터 화면 안에서 창 가득 크게 보여 줘요
+  hudEl.innerHTML = `<button class="chip extOpen" type="button" id="fsBtn"></button>`; paintFS();
+  $('#fsBtn').addEventListener('click', () => {
+    if (isFS()) { exitFS(); return; }
+    if (stage.classList.contains('extBig')) { stage.classList.remove('extBig'); paintFS(); return; }
+    const req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    const fallback = () => { if (!isFS()) { stage.classList.add('extBig'); paintFS(); } };
+    try { const p = req && req.call(stage); if (p && p.catch) p.catch(fallback); } catch (e) { fallback(); }
+    setTimeout(fallback, 500);
+  });
   sBody.innerHTML = '';
-  const tip = el('div', 'extTip', `🐾 다 놀았으면 위쪽 <b>← 놀이터로</b> 버튼을 눌러 돌아와요.${g.tip ? ' ' + g.tip : ''}`);
   const fr = el('iframe', 'extFrame'); fr.src = g.link; fr.title = g.title;
   fr.setAttribute('allow', 'fullscreen; autoplay; gamepad; clipboard-write');
   fr.addEventListener('load', () => { try { fr.focus(); } catch (e) {} });   // 바로 방향키가 먹도록
-  sBody.append(tip, fr);
+  sBody.append(fr);
 }
-function goHome() { stopGame(); if (sBody.querySelector('iframe.extFrame')) sBody.innerHTML = ''; overlay.hidden = true; stage.hidden = true; home.hidden = false; renderHome(); const tw = curGame && document.getElementById('town-' + curGame.town); if (tw) tw.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); }
+const isFS = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+const exitFS = () => { if (!isFS()) return; (document.exitFullscreen || document.webkitExitFullscreen).call(document); };
+const paintFS = () => { const b = $('#fsBtn'); if (b) b.textContent = isFS() || stage.classList.contains('extBig') ? '↙ 작게 보기' : '⛶ 크게 보기'; };
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (isFS()) stage.classList.remove('extBig'); paintFS(); }));
+function goHome() { exitFS(); stage.classList.remove('extBig'); stopGame(); if (sBody.querySelector('iframe.extFrame')) sBody.innerHTML = ''; overlay.hidden = true; stage.hidden = true; home.hidden = false; renderHome(); const tw = curGame && document.getElementById('town-' + curGame.town); if (tw) tw.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0); }
 $('#backBtn').addEventListener('click', goHome);
 
 /* ================= gacha & dex ================= */
@@ -3370,11 +3724,12 @@ document.addEventListener('keydown', e => {
 function renderHome() {
   document.querySelectorAll('.cards').forEach(box => {
     box.innerHTML = '';
-    GAMES.filter(g => g.town === box.dataset.town).forEach(g => {
+    const listed = GAMES.filter(g => !g.boss);
+    listed.filter(g => g.town === box.dataset.town).forEach(g => {
       const st = stOf(g.id), lvHTML = g.link ? '<span>🌐 바깥 놀이 · 놀이터 안에서 열려요</span>' : g.levels
         ? g.levels.map((l, i) => unlocked(g, i) ? `<span>${i + 1}단계 <b>${'★'.repeat(st[i])}${'☆'.repeat(3 - st[i])}</b></span>` : `<span class="lock">🔒 ${i + 1}단계</span>`).join('')
         : `<span>${st[0] ? `깼어요 <b>${'★'.repeat(st[0])}${'☆'.repeat(3 - st[0])}</b>` : '아직 안 했어요'}</span>`;
-      const b = el('button', 'card', `<span class="art">${artOf(g)}<span class="cno">${GAMES.indexOf(g) + 1}</span></span>${g.isNew && !st[0] ? '<span class="new">NEW</span>' : ''}
+      const b = el('button', 'card', `<span class="art">${artOf(g)}<span class="cno">${listed.indexOf(g) + 1}</span></span>${g.isNew && !st[0] ? '<span class="new">NEW</span>' : ''}
         <span class="cbody"><span class="skill">${g.skill}</span><span class="cname">${g.title}</span><span class="cdesc">${g.desc}</span><span class="lvs">${lvHTML}</span></span>
         <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✧</span><span class="spark s3" aria-hidden="true">✦</span><span class="spark s4" aria-hidden="true">♡</span>`);
       b.type = 'button'; b.style.setProperty('--c', g.color); b.style.setProperty('--r', g.r + 'deg');
@@ -3408,7 +3763,11 @@ resetBtn.addEventListener('click', () => {
 /* ================= 별명 · 랭킹 (구글 시트) =================
    RANK_URL: 구글 시트 Apps Script "웹 앱 URL" (…/exec). 비어 있으면 랭킹은 "준비 중"으로만 보여요. */
 let RANK_URL = 'https://script.google.com/macros/s/AKfycbyy3m4qnWck2Z_M9lQoJqNKV87Um03_CAN32MwZsjGA6lRC4ppPQdYsi7TjWFJ0pDtZ/exec';
-const RANK = { click: { game: 'memory', title: '엄마 아기 짝꿍', levels: ['1단계 · 6쌍', '2단계 · 8쌍'] } };
+// 놀이터마다 마무리 게임 하나: 시트에는 tries(작을수록 위)와 sec(같으면 빠를수록 위)로 저장돼요
+const RANK = {
+  click: { game: 'memory', title: '짝꿍 카드', levels: ['1단계 · 6쌍', '2단계 · 8쌍'], rule: '적게 뒤집을수록, 같으면 빠를수록 위로 올라가요', fmt: r => `<b>${r.tries}</b>번` },
+  ai: { game: 'aiquiz', title: 'AI 박사 퀴즈', levels: ['8문제'], rule: '실수가 적을수록, 같으면 빠를수록 위로 올라가요', fmt: r => `실수 <b>${Math.max(0, r.tries - AI_QUIZ.length)}</b>번` },
+};
 const NICK_OK = /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _]{1,8}$/;
 const escH = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const nickBtn = $('#nickBtn');
@@ -3448,13 +3807,17 @@ function renderBoards(force) {
     const town = box.dataset.town, R = RANK[town]; if (!R) { box.hidden = true; return; }
     const s = rbSel[town] || (rbSel[town] = { lv: 0, period: 'today' });
     const name = document.querySelector(`#town-${town} h2`)?.textContent || '';
-    box.innerHTML = `<div class="rbHead"><span class="rbCup">🏆</span><div class="rbTxt"><h3>${name} 랭킹</h3><p>대표 놀이 <b>${R.title}</b> · 적게 뒤집을수록, 같으면 빠를수록 위로 올라가요</p></div>
+    const G = GAMES.find(x => x.id === R.game), st = stOf(G.id);
+    box.innerHTML = `<div class="rbHead"><button type="button" class="rbArt" aria-label="${R.title} 하기">${artOf(G)}</button>
+      <div class="rbTxt"><span class="rbTag">🏁 마무리 게임</span><h3>${R.title}</h3><p>${G.desc}</p>
+      <span class="rbStars">${G.levels ? G.levels.map((l, i) => unlocked(G, i) ? `<span>${i + 1}단계 <b>${'★'.repeat(st[i])}${'☆'.repeat(3 - st[i])}</b></span>` : `<span class="lock">🔒 ${i + 1}단계</span>`).join('') : `<span>${st[0] ? `깼어요 <b>${'★'.repeat(st[0])}${'☆'.repeat(3 - st[0])}</b>` : '아직 안 했어요'}</span>`}</span></div>
       <button class="btn primary rbGo" type="button">도전하기</button></div>
-      <div class="rbTabs"><span class="rbSeg">${R.levels.map((l, i) => `<button type="button" data-lv="${i}" class="${s.lv === i ? 'on' : ''}">${l}</button>`).join('')}</span>
+      <div class="rbRankHead"><span class="rbCup">🏆</span><b>${name} 랭킹</b><small>${R.rule}</small></div>
+      <div class="rbTabs">${R.levels.length > 1 ? `<span class="rbSeg">${R.levels.map((l, i) => `<button type="button" data-lv="${i}" class="${s.lv === i ? 'on' : ''}">${l}</button>`).join('')}</span>` : ''}
       <span class="rbSeg">${[['today', '오늘'], ['all', '전체']].map(([p, t]) => `<button type="button" data-p="${p}" class="${s.period === p ? 'on' : ''}">${t}</button>`).join('')}</span>
       <button type="button" class="rbRe" aria-label="새로 고침">↻</button></div><ol class="rbList"></ol>`;
     const list = box.querySelector('.rbList');
-    box.querySelector('.rbGo').onclick = () => { ac(); openGame(R.game); };
+    box.querySelector('.rbGo').onclick = box.querySelector('.rbArt').onclick = () => { ac(); openGame(R.game); };
     box.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { s.lv = +b.dataset.lv; renderBoards(); });
     box.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { s.period = b.dataset.p; renderBoards(); });
     box.querySelector('.rbRe').onclick = () => renderBoards(true);
@@ -3463,7 +3826,7 @@ function renderBoards(force) {
     const want = `${s.lv}|${s.period}`; box.dataset.want = want;
     Promise.resolve(rankFetch(R.game, s.lv, s.period, force)).then(rows => {
       if (box.dataset.want !== want) return;
-      list.innerHTML = rows.length ? rows.map((r, i) => `<li class="${r.nick === DATA.nick ? 'me' : ''}"><span class="rk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="nk">${escH(r.nick)}${r.nick === DATA.nick ? ' <small>나</small>' : ''}</span><span class="sc"><b>${r.tries}</b>번 · ${Number(r.sec).toFixed(1)}초</span></li>`).join('')
+      list.innerHTML = rows.length ? rows.map((r, i) => `<li class="${r.nick === DATA.nick ? 'me' : ''}"><span class="rk">${['🥇', '🥈', '🥉'][i] || i + 1}</span><span class="nk">${escH(r.nick)}${r.nick === DATA.nick ? ' <small>나</small>' : ''}</span><span class="sc">${R.fmt(r)} · ${Number(r.sec).toFixed(1)}초</span></li>`).join('')
         : `<li class="rbMsg">${s.period === 'today' ? '오늘' : '아직'} 기록이 없어요. 첫 번째 주인공이 되어 봐요!</li>`;
     }).catch(() => { if (box.dataset.want === want) list.innerHTML = '<li class="rbMsg">순위를 불러오지 못했어요. 인터넷 연결을 확인하고 ↻를 눌러 봐요.</li>'; });
   });
@@ -3485,6 +3848,27 @@ async function rankSubmit(rec, note) {
   } catch (e) { note.innerHTML = '🏆 랭킹에 올리지 못했어요. 인터넷 연결을 확인해 주세요.'; }
 }
 paintNick();
+
+/* 위쪽 메뉴: 놀이터 이름을 누르면 그 놀이터로 가면서, 바로 아래에 그 안의 놀이가 한 줄로 펼쳐져요 (한 번 더 누르면 접혀요) */
+(() => {
+  const sub = $('#vsub'), subIn = sub.firstElementChild; let openSec = null;
+  const close = () => { sub.hidden = true; openSec = null; document.querySelectorAll('.vlink.open').forEach(a => { a.classList.remove('open'); a.setAttribute('aria-expanded', 'false'); }); };
+  const open = a => {
+    const town = a.dataset.sec.slice(5), listed = GAMES.filter(g => !g.boss);
+    subIn.innerHTML = ''; sub.style.setProperty('--tc', a.style.getPropertyValue('--tc'));
+    listed.filter(g => g.town === town).forEach(g => {
+      const b = el('button', 'vsubBtn', `<i>${listed.indexOf(g) + 1}</i>${g.title}`); b.type = 'button';
+      b.addEventListener('click', () => { close(); ac(); if (g.link) openLink(g); else openGame(g.id); }); subIn.append(b);
+    });
+    const R = RANK[town];
+    if (R) { const b = el('button', 'vsubBtn boss', `🏁 ${R.title}`); b.type = 'button'; b.addEventListener('click', () => { close(); ac(); openGame(R.game); }); subIn.append(b); }
+    sub.hidden = false; openSec = a.dataset.sec; a.classList.add('open'); a.setAttribute('aria-expanded', 'true'); subIn.scrollLeft = 0;
+  };
+  document.querySelectorAll('.vlink[data-sec^="town-"]').forEach(a => { a.setAttribute('aria-expanded', 'false'); a.addEventListener('click', () => { const was = openSec === a.dataset.sec; close(); if (!was) open(a); }); });
+  document.querySelector('.vlink.brand').addEventListener('click', close);
+  document.addEventListener('click', e => { if (!sub.hidden && !e.target.closest('.vnav')) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !sub.hidden) close(); });
+})();
 
 renderHome();
 if (RANK_URL && !DATA.nick) setTimeout(() => { if (!nickLater && home && !home.hidden) askNick(); }, 800);
