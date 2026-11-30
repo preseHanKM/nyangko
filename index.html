@@ -2589,7 +2589,7 @@ const GAMES = [
   how: ['방향키로 강치를 움직여 독도를 탐험해요.'] },
 
 /* ---- 15-4. 재미솔솔 마무리 게임: 냥냥이 레이싱 (모두 같은 코스라서 시간으로 랭킹) ---- */
-{ id: 'race', town: 'key', title: '냥냥이 레이싱', skill: '방향키 + 스페이스바', color: 'var(--orange)', r: 1.2, isNew: true, boss: true,
+{ id: 'race', town: 'key', title: '출발! 냥냥 레이싱', skill: '방향키 + 스페이스바', color: 'var(--orange)', r: 1.2, isNew: true, boss: true,
   desc: '차를 골라 결승선까지 달려요! 방향키로 피하고, 스페이스바로 부스터!',
   how: ['<b>← →</b> 방향키(또는 화면의 ◀ ▶ 버튼)로 줄을 바꿔 다른 차와 고깔을 피해요.', '🐟 참치를 먹으면 부스터가 차요. 가득 차면 <b>스페이스바</b>(🚀 버튼)로 휙!', '모두 똑같은 코스예요. 빨리 들어올수록 랭킹이 올라가요!'],
   levels: [['동네 한 바퀴', '1,200m · 낮 코스'], ['별빛 고속도로', '1,800m · 밤 코스, 차가 더 많아요']],
@@ -3935,7 +3935,7 @@ let RANK_URL = 'https://script.google.com/macros/s/AKfycbyy3m4qnWck2Z_M9lQoJqNKV
 // 놀이터마다 마무리 게임 하나: 시트에는 tries(작을수록 위)와 sec(같으면 빠를수록 위)로 저장돼요
 const RANK = {
   click: { game: 'memory', title: '짝꿍 카드', levels: ['1단계 · 6쌍', '2단계 · 8쌍'], rule: '적게 뒤집을수록, 같으면 빠를수록 위로 올라가요', fmt: r => `<b>${r.tries}</b>번` },
-  key: { game: 'race', title: '냥냥이 레이싱', levels: ['1단계 · 동네 한 바퀴', '2단계 · 별빛 고속도로'], rule: '결승선에 빨리 들어올수록 위로 올라가요', fmt: () => '🏁 완주' },
+  key: { game: 'race', title: '출발! 냥냥 레이싱', levels: ['1단계 · 동네 한 바퀴', '2단계 · 별빛 고속도로'], rule: '결승선에 빨리 들어올수록 위로 올라가요', fmt: () => '🏁 완주' },
   ai: { game: 'aiquiz', title: 'AI 박사 퀴즈', levels: ['8문제'], rule: '실수가 적을수록, 같으면 빠를수록 위로 올라가요', fmt: r => `실수 <b>${Math.max(0, r.tries - AI_QUIZ.length)}</b>번` },
 };
 const NICK_OK = /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _]{1,8}$/;
