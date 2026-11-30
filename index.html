@@ -360,6 +360,24 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;l
 .vlink[data-sec^="town-"]::after{content:'▾';font-size:12px;margin-left:-2px;opacity:.55;transition:transform .2s}
 .vlink.open::after{transform:rotate(180deg)}
 
+/* 냥냥이 레이싱 */
+.racePick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:min(100%,860px);margin:0 auto}
+.raceCar{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:3px solid #EADFF7;border-radius:22px;padding:12px 8px;cursor:pointer;touch-action:manipulation;transition:transform .15s,border-color .15s}
+.raceCar img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.raceCar b{font-family:var(--display);font-weight:400;font-size:18px;color:var(--ink)}
+.raceCar small{font-size:13px;color:#E0457B}
+.raceCar.on{border-color:#FF8A3D;background:#FFF4EA}
+@media (hover:hover){.raceCar:hover{transform:translateY(-4px);border-color:#FF8A3D}}
+@media (max-width:640px){.racePick{grid-template-columns:repeat(2,1fr)}}
+.raceWrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.raceCv{display:block;width:min(100%,calc((100dvh - 330px) * 1.6));min-width:min(100%,300px);aspect-ratio:16/10;border-radius:20px;touch-action:none;box-shadow:0 8px 20px rgba(60,30,110,.2);background:#9ED98C}
+.raceCtl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;width:min(100%,600px)}
+.raceCtl button{min-height:64px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(60,30,110,.15);font-family:var(--display);font-size:30px;color:var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.raceCtl button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(60,30,110,.15)}
+.raceCtl .boost{font-size:21px;background:#FFE3C7;color:#8A4A12}
+.raceCtl .boost.ready{background:linear-gradient(135deg,#FF8A3D,#FF5FA2);color:#fff;animation:raceGlow .8s ease-in-out infinite alternate}
+@keyframes raceGlow{to{box-shadow:0 5px 0 rgba(60,30,110,.15),0 0 22px rgba(255,95,162,.8)}}
+
 /* AI 놀이터 수업 */
 .aiWrap{max-width:860px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 .aiProg{display:flex;align-items:center;gap:10px}
@@ -1140,6 +1158,7 @@ html{scroll-behavior:auto}
  <section class="vtown" id="town-key" style="--tc:#2FB78E;--tb:#DDF7EC" aria-labelledby="h-key"><div class="vtown-in">
   <div class="vtown-head"><div class="vtown-txt"><span class="vno">3</span><h2 id="h-key">재미솔솔 놀이터</h2><div class="town-desc"><p>키보드 키캡을 눌러서 놀아요. 화면 자판으로도 돼요.<br><span>🔍 특수 키 · ⬅️ 방향키 · ⎵ 스페이스바 · 🎹 건반 연주</span></p><img class="vtown-cat flip" src="img/town3.webp" alt="" style="--ar:1.0942;--vt:.0122;--vh:.9605;--vl:.1861;--vr:.1083"></div></div></div>
   <div class="cards" data-town="key"></div>
+  <div class="rankBoard" data-town="key"></div>
  </div></section>
 
  <section class="vtown" id="town-han" style="--tc:#9A6CF0;--tb:#EEE4FF" aria-labelledby="h-han"><div class="vtown-in">
@@ -1148,7 +1167,7 @@ html{scroll-behavior:auto}
  </div></section>
 
  <section class="vtown" id="town-ai" style="--tc:#FF8A3D;--tb:#FFEBDC" aria-labelledby="h-ai"><div class="vtown-in">
-  <div class="vtown-head"><div class="vtown-txt"><span class="vno">5</span><h2 id="h-ai">AI 놀이터</h2><div class="town-desc"><p>냥냥이와 한 걸음씩 인공지능을 알아봐요.<br><span>🤖 AI란? · 🧠 기계 학습 · ✏️ 퀵 드로우 · 🎨 오토드로우</span></p><img class="vtown-cat" src="img/pose1.png" alt="" style="--ar:1;--vt:.0287;--vh:.9163;--vl:.0431;--vr:.0343"></div></div></div>
+  <div class="vtown-head"><div class="vtown-txt"><span class="vno">5</span><h2 id="h-ai">AI 놀이터</h2><div class="town-desc"><p>냥냥이와 한 걸음씩 인공지능을 알아봐요.<br><span>🤖 AI란? · 🧠 기계 학습 · ✏️ 퀵 드로우 · 🎨 오토드로우</span></p><img class="vtown-cat" src="img/town5.webp" alt="" style="--ar:.9411;--vt:0;--vh:1;--vl:0;--vr:0"></div></div></div>
   <div class="cards" data-town="ai"></div>
   <div class="rankBoard" data-town="ai"></div>
  </div></section>
@@ -2569,6 +2588,13 @@ const GAMES = [
   tip: '태블릿에서는 왼쪽 아래 <b>「움직이기」</b> 동그라미를 손가락으로 끌어서 강치를 움직여요.',
   how: ['방향키로 강치를 움직여 독도를 탐험해요.'] },
 
+/* ---- 15-4. 재미솔솔 마무리 게임: 냥냥이 레이싱 (모두 같은 코스라서 시간으로 랭킹) ---- */
+{ id: 'race', town: 'key', title: '냥냥이 레이싱', skill: '방향키 + 스페이스바', color: 'var(--orange)', r: 1.2, isNew: true, boss: true,
+  desc: '차를 골라 결승선까지 달려요! 방향키로 피하고, 스페이스바로 부스터!',
+  how: ['<b>← →</b> 방향키(또는 화면의 ◀ ▶ 버튼)로 줄을 바꿔 다른 차와 고깔을 피해요.', '🐟 참치를 먹으면 부스터가 차요. 가득 차면 <b>스페이스바</b>(🚀 버튼)로 휙!', '모두 똑같은 코스예요. 빨리 들어올수록 랭킹이 올라가요!'],
+  levels: [['동네 한 바퀴', '1,200m · 낮 코스'], ['별빛 고속도로', '1,800m · 밤 코스, 차가 더 많아요']],
+  run(c) { raceGame(c); } },
+
 /* ---- 16. hangul: key positions ---- */
 { id: 'keys', town: 'han', title: '자판 자리 익히기', skill: '두벌식 자판', color: 'var(--teal)', r: 1.1, keys: true,
   desc: '반짝이는 키를 찾아 눌러요. 손가락 색을 따라가요.',
@@ -2988,6 +3014,149 @@ function aiLesson(c, u) {
   q('.aiPrev').addEventListener('click', () => { if (s) { sfx.tick(); show(s - 1); } });
   c.key = (e, code) => { if (document.querySelector('.aiExt')) return; if (code === 'ArrowRight') q('.aiNext').click(); else if (code === 'ArrowLeft') q('.aiPrev').click(); };
   show(0);
+}
+
+/* ================= 냥냥이 레이싱 =================
+   뒤에서 보는 3줄 도로. 코스(다른 차·고깔·참치 위치)는 단계마다 고정이라 모두 같은 조건으로 시간을 겨뤄요. */
+const RACE_CARS = [{ n: 1, name: '초록 카트', open: true }, { n: 2, name: '빨간 꼬마 경주차', open: true }, { n: 3, name: '주황 스포츠카' }, { n: 4, name: '파란 스포츠카' }];
+function raceGame(c) {
+  const L = c.level, img = src => { const i = new Image(); i.src = src; return i; };
+  const REAR = {}; RACE_CARS.forEach(k => REAR[k.n] = img(`img/race_car${k.n}_rear.webp`)); const CAT = img('img/race_cat_rear.webp');
+  // 1) 차 고르기
+  const say = sayBox('어떤 차로 달릴까요? 마음에 드는 차를 <b>톡</b> 골라요!'), pickBox = el('div', 'racePick');
+  c.body.append(say, pickBox);
+  RACE_CARS.forEach((k, i) => {
+    const b = el('button', 'raceCar' + (DATA.raceCar === k.n ? ' on' : ''), `<img src="img/race_car${k.n}_front.webp" alt=""><b>${i + 1}. ${k.name}</b>${k.open ? '<small>냥냥이가 보여요!</small>' : ''}`); b.type = 'button';
+    b.addEventListener('click', () => start(k)); pickBox.append(b);
+  });
+  c.key = (e, code) => { const m = /^(Digit|Numpad)([1-4])$/.exec(code); if (m) start(RACE_CARS[+m[2] - 1]); };
+  let started = false;
+  function start(me) {
+    if (started || !c.alive) return; started = true; DATA.raceCar = me.n; persist(); sfx.ok();
+    say.remove(); pickBox.remove(); race(me);
+  }
+  // 2) 경주
+  function race(me) {
+    const W = 960, H = 600, HZ = 230, YB = H + 80, CAM = 4, PZ = 1.6, RW = 520, LANE = RW * .62, DMAX = 160, SEG = 4, CARW = 230;
+    const LEN = [1200, 1800][L], VMAX = [30, 36][L], NIGHT = L === 1;
+    const wrap = el('div', 'raceWrap'), cv = el('canvas', 'raceCv'), ctl = el('div', 'raceCtl', '<button type="button" data-a="L" aria-label="왼쪽으로">◀</button><button type="button" data-a="B" class="boost">🚀 부스터</button><button type="button" data-a="R" aria-label="오른쪽으로">▶</button>');
+    wrap.append(cv, ctl); c.body.append(wrap);
+    const g = cv.getContext('2d');
+    // 고정 코스 만들기
+    let seed = L ? 777 : 2024; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const rivals = RACE_CARS.filter(k => k.n !== me.n), objs = [];
+    for (let p = 80; p < LEN - 50;) {
+      const r = rnd(), lane = Math.floor(rnd() * 3);
+      if (r < .42) objs.push({ t: 'car', pos: p, lane, v: [15, 18][L], k: rivals[Math.floor(rnd() * 3)] });
+      else if (r < .68) { objs.push({ t: 'cone', pos: p, lane }); if (L && rnd() < .5) objs.push({ t: 'cone', pos: p, lane: (lane + 1 + Math.floor(rnd() * 2)) % 3 }); }
+      else for (let j = 0; j < 3; j++) objs.push({ t: 'fish', pos: p + j * 7, lane });
+      p += [40, 32][L] + rnd() * [30, 22][L];
+    }
+    const stars = Array.from({ length: 60 }, () => [rnd() * W, rnd() * HZ * .9, rnd() * 1.6 + .4]);
+    let pos = 0, v = 0, laneT = 1, laneP = 1, gauge = 0, boostT = 0, hitT = 0, hits = 0, fish = 0, t0 = 0, last = 0, cd = 3.6, over = false, endAt = 0;
+    const hud = () => c.hud(chip('🏁', `${Math.min(LEN, Math.round(pos))} / ${LEN}m`) + chip('🐟', fish) + chip('⏱', `${t0 ? ((over ? endAt : performance.now()) - t0) / 1000 | 0 : 0}초`)); hud(); c.every(hud, 300);
+    const steer = d => { if (over || cd > .6) return; const n = Math.max(0, Math.min(2, laneT + d)); if (n !== laneT) { laneT = n; sfx.tick(); } };
+    const boost = () => { if (over || cd > .6) return; if (gauge >= 100 && boostT <= 0) { boostT = 2.5; gauge = 0; sfx.fanfare(); } else sfx.bad(); };
+    c.key = (e, code) => { if (code === 'ArrowLeft' || code === 'KeyA') steer(-1); else if (code === 'ArrowRight' || code === 'KeyD') steer(1); else if (code === 'Space' || code === 'ArrowUp') boost(); };
+    ctl.querySelectorAll('button').forEach(b => c.on(b, 'pointerdown', e => { e.preventDefault(); const a = b.dataset.a; if (a === 'L') steer(-1); else if (a === 'R') steer(1); else boost(); }));
+    c.on(cv, 'pointerdown', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); steer(e.clientX < r.left + r.width / 2 ? -1 : 1); });
+    const S = z => CAM / (Math.max(z, -CAM + .4) + CAM), Y = s => HZ + (YB - HZ) * s, SP = S(PZ);
+    const laneX = (lane, s) => W / 2 + (lane - 1) * LANE * s;
+    const drawCar = (k, x, yb, w, tilt, cat) => {
+      const im = REAR[k.n]; if (!im.complete || !im.naturalWidth) return; const h = w * im.naturalHeight / im.naturalWidth;
+      g.save(); g.translate(x, yb); g.rotate(tilt); g.drawImage(im, -w / 2, -h, w, h);
+      if (cat && k.open && CAT.complete && CAT.naturalWidth) {   // 뚜껑 없는 차는 냥냥이가 앉아 있어요
+        const cw = w * .5, ch = cw * CAT.naturalHeight / CAT.naturalWidth, cut = .3;
+        g.drawImage(CAT, -cw / 2, -h + h * cut - ch * .78, cw, ch);
+        g.drawImage(im, 0, im.naturalHeight * cut, im.naturalWidth, im.naturalHeight * (1 - cut), -w / 2, -h + h * cut, w, h * (1 - cut));
+      }
+      g.restore();
+    };
+    const fishFont = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
+    c.raf(now => {
+      if (!c.alive) return false;
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      const k = cv.clientWidth / W, dpr = devicePixelRatio || 1;
+      if (cv.width !== Math.round(cv.clientWidth * dpr)) { cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientWidth * dpr * H / W); }
+      g.setTransform(dpr * k, 0, 0, dpr * k, 0, 0);
+      // 진행
+      if (cd > 0) { const before = Math.ceil(cd - .6); cd -= dt; const after = Math.ceil(cd - .6); if (after !== before && after >= 0) after > 0 ? sfx.tick() : sfx.ok(); if (cd <= .6 && !t0) t0 = performance.now(); }
+      if (t0 && !over) {
+        boostT = Math.max(0, boostT - dt); hitT = Math.max(0, hitT - dt);
+        const target = hitT > .4 ? VMAX * .3 : VMAX * (boostT > 0 ? 1.6 : 1);
+        v += (target - v) * Math.min(1, dt * (target > v ? 1.3 : 4));
+        pos += v * dt;
+        objs.forEach(o => { if (o.t === 'car') o.pos += o.v * dt; });
+        for (const o of objs) {
+          if (o.done) continue; const rel = o.pos - pos;
+          if (rel < PZ - 1.4 || rel > PZ + 2.2 || Math.abs(o.lane - laneP) > .55) continue;
+          if (o.t === 'fish') { o.done = true; fish++; gauge = Math.min(100, gauge + 34); sfx.ok(); }
+          else if (hitT <= 0) { hitT = 1.3; hits++; v *= .3; sfx.bad(); if (o.t === 'cone') { o.done = true; o.fly = 1; } }
+        }
+        if (pos >= LEN) { over = true; endAt = performance.now(); sfx.fanfare(); const sec = Math.round((endAt - t0) / 100) / 10, ideal = LEN / VMAX;
+          c.rank = { town: 'key', game: 'race', level: L, tries: 1, sec };
+          if (fish) addCheese(fish, cv);
+          c.later(() => c.done(sec <= ideal * 1.12 ? 3 : sec <= ideal * 1.35 ? 2 : 1, `${LEN.toLocaleString()}m를 ${sec.toFixed(1)}초 만에 완주했어요! (참치 ${fish}개 · 부딪힘 ${hits}번)`), 1500); }
+      }
+      if (over) v *= Math.max(0, 1 - dt * 2);
+      laneP += Math.sign(laneT - laneP) * Math.min(Math.abs(laneT - laneP), dt * 7);
+      // 하늘과 언덕
+      const sky = g.createLinearGradient(0, 0, 0, HZ);
+      if (NIGHT) { sky.addColorStop(0, '#141A45'); sky.addColorStop(1, '#6B4A9E'); } else { sky.addColorStop(0, '#8FD0FF'); sky.addColorStop(1, '#FFE6F2'); }
+      g.fillStyle = sky; g.fillRect(0, 0, W, HZ + 2);
+      if (NIGHT) { g.fillStyle = '#fff'; stars.forEach(([x, y, r], i) => { g.globalAlpha = .5 + .5 * Math.sin(now / 400 + i); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }); g.globalAlpha = 1; g.fillStyle = '#FFF4C8'; g.beginPath(); g.arc(780, 70, 30, 0, 7); g.fill(); }
+      else { g.fillStyle = '#FFF6C9'; g.beginPath(); g.arc(800, 70, 36, 0, 7); g.fill(); g.fillStyle = 'rgba(255,255,255,.9)'; [[150, 70], [420, 50], [640, 95]].forEach(([x, y], i) => { const xx = (x - pos * .02 * (i + 1)) % (W + 200); const X = xx < -100 ? xx + W + 200 : xx; g.beginPath(); g.ellipse(X, y, 46, 16, 0, 0, 7); g.ellipse(X + 30, y - 10, 30, 16, 0, 0, 7); g.fill(); }); }
+      g.fillStyle = NIGHT ? '#3B2E6B' : '#BDE7B0'; [[120, 150], [380, 120], [690, 160], [900, 110]].forEach(([x, r]) => { g.beginPath(); g.ellipse(x, HZ + 4, r * 1.4, r * .55, 0, Math.PI, 0); g.fill(); });
+      // 땅과 도로
+      g.fillStyle = NIGHT ? '#2E5B47' : '#9ED98C'; g.fillRect(0, HZ, W, H - HZ);
+      const i0 = Math.floor(pos / SEG) - 1, i1 = Math.floor((pos + DMAX) / SEG);
+      for (let i = i1; i >= i0; i--) {
+        const zN = i * SEG - pos, zF = zN + SEG, sN = S(zN), sF = S(zF), yN = Y(sN), yF = Y(sF), odd = i & 1;
+        const quad = (aN, bN, aF, bF, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(W / 2 + aN * sN, yN); g.lineTo(W / 2 + bN * sN, yN); g.lineTo(W / 2 + bF * sF, yF); g.lineTo(W / 2 + aF * sF, yF); g.fill(); };
+        quad(-W * 3, W * 3, -W * 3, W * 3, NIGHT ? (odd ? '#2E5B47' : '#356852') : (odd ? '#9ED98C' : '#AEE29C'));
+        quad(-RW * 1.1, RW * 1.1, -RW * 1.1, RW * 1.1, odd ? '#FF6F7D' : '#FFFFFF');
+        quad(-RW, RW, -RW, RW, NIGHT ? (odd ? '#4A4F6E' : '#4F5576') : (odd ? '#8A8FA8' : '#9296AE'));
+        if (!odd) [-1, 1].forEach(sg => quad(sg * LANE / 2 - 5, sg * LANE / 2 + 5, sg * LANE / 2 - 5, sg * LANE / 2 + 5, NIGHT ? '#FFE38A' : '#FFFFFF'));
+        if (i * SEG >= LEN && i * SEG < LEN + SEG) for (let q = 0; q < 8; q++) quad(-RW + q * RW / 4, -RW + (q + 1) * RW / 4, -RW + q * RW / 4, -RW + (q + 1) * RW / 4, (q + (i >> 0)) & 1 ? '#222' : '#fff');
+      }
+      // 물건들 (먼 것부터)
+      const list = [];
+      objs.forEach(o => { const rel = o.pos - pos; if (rel > -3 && rel < DMAX && !(o.done && o.t === 'fish')) list.push([rel, o]); });
+      for (let z = Math.ceil(pos / 14) * 14; z < pos + DMAX; z += 14) list.push([z - pos, { t: 'tree', side: (z / 14) & 1 ? 1 : -1 }]);
+      list.push([PZ, { t: 'me' }]);
+      list.sort((a, b) => b[0] - a[0]).forEach(([rel, o]) => {
+        const s = S(rel), y = Y(s), sc = s / SP;
+        if (o.t === 'me') {
+          const x = laneX(laneP, SP), bob = Math.sin(now / 90) * (v > 1 ? 1.5 : 0);
+          if (boostT > 0) { g.fillStyle = 'rgba(255,170,60,.85)'; [-.28, .28].forEach(f => { g.beginPath(); g.ellipse(x + f * CARW, y + 6, 16, 28 + Math.random() * 14, 0, 0, 7); g.fill(); }); }
+          g.globalAlpha = hitT > 0 && Math.floor(now / 90) % 2 ? .45 : 1;
+          drawCar(me, x, y + bob, CARW, (laneT - laneP) * -.12, true); g.globalAlpha = 1;
+        } else if (o.t === 'car') drawCar(o.k, laneX(o.lane, s), y, CARW * .92 * sc, 0, true);
+        else if (o.t === 'cone') {
+          const x = laneX(o.lane, s) + (o.fly ? (o.fly += .06) * 120 * (o.lane > 0 ? 1 : -1) : 0), w = 60 * sc, h = 78 * sc, yy = y - (o.fly ? o.fly * 60 : 0);
+          if (o.fly > 3) return;
+          g.fillStyle = '#FF8A3D'; g.beginPath(); g.moveTo(x, yy - h); g.lineTo(x + w / 2, yy); g.lineTo(x - w / 2, yy); g.fill();
+          g.fillStyle = '#fff'; g.fillRect(x - w * .28, yy - h * .5, w * .56, h * .14); g.fillStyle = '#E2702A'; g.fillRect(x - w * .62, yy - h * .08, w * 1.24, h * .1);
+        } else if (o.t === 'fish') { g.font = `${Math.round(72 * sc)}px ${fishFont}`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('🐟', laneX(o.lane, s), y - 6 * sc + Math.sin(now / 200 + o.pos) * 6 * sc); }
+        else if (o.t === 'tree') {
+          const x = W / 2 + o.side * RW * 1.45 * s, r = 46 * sc;
+          g.fillStyle = '#9B6B43'; g.fillRect(x - r * .15, y - r * 1.2, r * .3, r * 1.2);
+          g.fillStyle = NIGHT ? '#3F8A63' : '#58B86F'; g.beginPath(); g.arc(x, y - r * 1.5, r, 0, 7); g.fill();
+          g.fillStyle = NIGHT ? '#4FA076' : '#76CC86'; g.beginPath(); g.arc(x - r * .3, y - r * 1.75, r * .5, 0, 7); g.fill();
+        }
+      });
+      // 화면 위 표시: 진행 막대, 부스터
+      g.fillStyle = 'rgba(255,255,255,.85)'; g.beginPath(); g.roundRect(20, 16, W - 40, 22, 11); g.fill();
+      g.fillStyle = '#FF8A3D'; g.beginPath(); g.roundRect(22, 18, Math.max(18, (W - 44) * Math.min(1, pos / LEN)), 18, 9); g.fill();
+      g.font = `24px ${fishFont}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏁', W - 34, 27);
+      g.fillStyle = 'rgba(255,255,255,.88)'; g.beginPath(); g.roundRect(20, H - 50, 210, 32, 16); g.fill();
+      g.fillStyle = gauge >= 100 ? '#FF5FA2' : '#FFB347'; g.beginPath(); g.roundRect(24, H - 46, Math.max(24, 202 * gauge / 100), 24, 12); g.fill();
+      g.fillStyle = '#3B2A4A'; g.font = '18px Jua, sans-serif'; g.fillText(gauge >= 100 ? '🚀 부스터 준비!' : '🐟 부스터', 125, H - 34);
+      ctl.querySelector('.boost').classList.toggle('ready', gauge >= 100 && boostT <= 0);
+      if (cd > 0) { const n = Math.ceil(cd - .6); g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#6A4BE0'; g.lineWidth = 10; g.font = `${n > 0 ? 150 : 110}px Jua, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = n > 0 ? String(n) : '출발!'; g.strokeText(tx, W / 2, H * .42); g.fillText(tx, W / 2, H * .42); }
+      if (over) { g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#FF5FA2'; g.lineWidth = 10; g.font = '110px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText('골인!', W / 2, H * .4); g.fillText('골인!', W / 2, H * .4); }
+    });
+  }
 }
 
 /* ================= wheel journey engine ================= */
@@ -3766,6 +3935,7 @@ let RANK_URL = 'https://script.google.com/macros/s/AKfycbyy3m4qnWck2Z_M9lQoJqNKV
 // 놀이터마다 마무리 게임 하나: 시트에는 tries(작을수록 위)와 sec(같으면 빠를수록 위)로 저장돼요
 const RANK = {
   click: { game: 'memory', title: '짝꿍 카드', levels: ['1단계 · 6쌍', '2단계 · 8쌍'], rule: '적게 뒤집을수록, 같으면 빠를수록 위로 올라가요', fmt: r => `<b>${r.tries}</b>번` },
+  key: { game: 'race', title: '냥냥이 레이싱', levels: ['1단계 · 동네 한 바퀴', '2단계 · 별빛 고속도로'], rule: '결승선에 빨리 들어올수록 위로 올라가요', fmt: () => '🏁 완주' },
   ai: { game: 'aiquiz', title: 'AI 박사 퀴즈', levels: ['8문제'], rule: '실수가 적을수록, 같으면 빠를수록 위로 올라가요', fmt: r => `실수 <b>${Math.max(0, r.tries - AI_QUIZ.length)}</b>번` },
 };
 const NICK_OK = /^[가-힣ㄱ-ㅎㅏ-ㅣA-Za-z0-9 _]{1,8}$/;
