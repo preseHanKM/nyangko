@@ -369,10 +369,13 @@ h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;l
 .raceCar.on{border-color:#FF8A3D;background:#FFF4EA}
 @media (hover:hover){.raceCar:hover{transform:translateY(-4px);border-color:#FF8A3D}}
 @media (max-width:640px){.racePick{grid-template-columns:repeat(2,1fr)}}
-.raceWrap{display:flex;flex-direction:column;align-items:center;gap:10px}
-.raceCv{display:block;width:min(100%,calc((100dvh - 330px) * 1.6));min-width:min(100%,300px);aspect-ratio:16/10;border-radius:20px;touch-action:none;box-shadow:0 8px 20px rgba(60,30,110,.2);background:#9ED98C}
+.raceWrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.raceTip{margin:0;padding:6px 14px;border-radius:999px;background:#FFF4EA;border:2px solid #FFD3AD;font-size:15px;color:var(--ink);text-align:center}
+.raceTip b{font-family:var(--display);font-weight:400;color:#D9581A}
+.raceCv{display:block;width:min(100%,calc((100dvh - 365px) * 1.6));min-width:min(100%,300px);aspect-ratio:16/10;border-radius:20px;touch-action:none;box-shadow:0 8px 20px rgba(60,30,110,.2);background:#9ED98C}
 .raceCtl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;width:min(100%,600px)}
-.raceCtl button{min-height:64px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(60,30,110,.15);font-family:var(--display);font-size:30px;color:var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.raceCtl button{min-height:64px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 rgba(60,30,110,.15);font-family:var(--display);font-size:28px;color:var(--ink);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
+.raceCtl button small{font-family:var(--body);font-size:12px;opacity:.75}
 .raceCtl button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(60,30,110,.15)}
 .raceCtl .boost{font-size:21px;background:#FFE3C7;color:#8A4A12}
 .raceCtl .boost.ready{background:linear-gradient(135deg,#FF8A3D,#FF5FA2);color:#fff;animation:raceGlow .8s ease-in-out infinite alternate}
@@ -850,6 +853,21 @@ body{
 .say b{color:#D94A93}
 .how b{color:#B0479A}
 .lvOpt.on{background:#FFF0FA;border-color:#FF7FBE}
+.ocard.intro{padding:18px 22px;max-width:580px}
+.ocard.intro.manyLv{max-width:740px}
+.ocard.intro .ohead{display:flex;align-items:center;gap:14px;text-align:left;margin-bottom:12px}
+.ocard.intro .oart{width:88px;height:88px;flex:none;margin:0;padding:6px;border-radius:18px}
+.ocard.intro .otitle{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.ocard.intro .otitle h3{font-size:28px;margin:0;line-height:1.15}
+.ocard.intro .how{max-width:none;font-size:16px;gap:4px;margin:0 0 12px;line-height:1.45}
+.ocard.intro .lvPick{margin:0 0 12px;gap:8px}
+.ocard.intro.manyLv .lvPick{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ocard.intro.manyLv .lvOpt{padding:7px 8px;border-radius:14px}
+.ocard.intro.manyLv .lvOpt b{font-size:15.5px;line-height:1.2}
+.ocard.intro.manyLv .lvOpt small{font-size:11.5px;line-height:1.25}
+.ocard.intro .ofoot{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ocard.intro .oktip{font-size:14px;color:var(--ink2);margin:0}
+@media (max-width:640px){.ocard.intro.manyLv .lvPick{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 .stars span.on{color:#FFD23F;text-shadow:0 3px 0 #E8A0C6,0 0 12px #FFF2A8}
 .bigstamp{border-color:var(--stamp);color:var(--stamp)}
 .toast{background:linear-gradient(135deg,#B07CFF,#FF7FBE)}
@@ -2596,8 +2614,8 @@ const GAMES = [
 
 /* ---- 15-4. 재미솔솔 마무리 게임: 냥냥이 레이싱 (모두 같은 코스라서 시간으로 랭킹) ---- */
 { id: 'race', town: 'key', title: '출발! 냥냥 레이싱', skill: '방향키 + 스페이스바', color: 'var(--orange)', r: 1.2, isNew: true, boss: true,
-  desc: '차를 골라 결승선까지 달려요! 방향키로 피하고, 스페이스바로 부스터!',
-  how: ['<b>← →</b> 방향키(또는 화면의 ◀ ▶ 버튼)로 줄을 바꿔 다른 차와 고깔을 피해요.', '🐟 참치를 먹으면 부스터가 차요. 가득 차면 <b>스페이스바</b>(🚀 버튼)로 휙!', '모두 똑같은 코스예요. 빨리 들어올수록 랭킹이 올라가요!'],
+  desc: '차를 골라 결승선까지 달려요! 키보드 ← → 방향키로 피하고, 🐟 물고기를 먹으면 자동으로 빨라져요!',
+  how: ['키보드 <b>← → 방향키</b>(또는 화면의 ◀ ▶ 버튼)로 줄을 바꿔 다른 차와 고깔을 피해요.', '🐟 물고기를 먹으면 <b>자동으로 속도가 빨라져요!</b> 부스터가 가득 차면 <b>스페이스바</b>(🚀 버튼)로 한 번 더 휙!', '모두 똑같은 코스예요. 빨리 들어올수록 랭킹이 올라가요!'],
   levels: [['동네 한 바퀴', '1,200m · 낮 코스'], ['별빛 고속도로', '1,800m · 밤 코스, 차가 더 많아요']],
   run(c) { raceGame(c); } },
 
@@ -2728,11 +2746,11 @@ const GAMES = [
 
 /* ---- 18. hangul: falling words ---- */
 { id: 'rain', town: 'han', title: '낱말 비', skill: '낱말 치기', color: 'var(--rain)', r: 1.3, keys: true,
-  desc: '하늘에서 떨어지는 물건 이름을 땅에 닿기 전에 쳐요. 15개를 잡으면 성공!',
-  how: ['물건 이름이 비처럼 내려와요.', '땅에 닿기 전에 그 낱말을 쳐요. 맞게 치면 <b>쏙</b> 사라지고 참치를 받아요. 하나를 잡으면 다음 낱말이 바로 내려와요.', '틀렸으면 <b>백스페이스</b>로 지워요. 하트 3개를 지키며 15개를 잡으면 성공!'],
+  desc: '하늘에서 떨어지는 물건 이름을 땅에 닿기 전에 쳐요. 5개 이상 잡아야 성공!',
+  how: ['물건 이름이 비처럼 천천히 내려와요.', '땅에 닿기 전에 그 낱말을 쳐요. 맞게 치면 <b>쏙</b> 사라지고 참치를 받아요.', '틀렸으면 <b>백스페이스</b>로 지워요. 하트 3개가 다 떨어지기 전에 <b>5개 이상</b> 잡아야 성공! 15개를 다 잡으면 최고예요!'],
   run(c) {
     c.grabAll = true;
-    const LIST = EASY.concat(MED), GOAL = 15;
+    const LIST = EASY.concat(MED), GOAL = 15, MIN_PASS = 5;
     const rain = el('div', 'rain'), tb = el('div', 'typebox'), kb = makeKB();
     rain.innerHTML = '<span class="cloud" style="left:8%">☁️</span><span class="cloud" style="left:44%">☁️</span><span class="cloud" style="left:78%">☁️</span>';
     tb.innerHTML = '<span class="lab">내 글자</span><span class="out"></span><span class="caret"></span>';
@@ -2741,7 +2759,24 @@ const GAMES = [
     let lives = 3, caught = 0, buf = [], drops = [], spawnT = 0, last = null, over = false, t0 = 0;
     const hud = () => c.hud(chip('☔', `${caught} / ${GOAL}`) + `<span class="chip">${'❤️'.repeat(lives)}${'🤍'.repeat(3 - lives)}</span>` + chip('⏱', `${t0 ? secs(t0) : 0}초`)); hud(); c.every(hud, 500);
     const end = () => { over = true;
-      const s = caught >= GOAL ? (lives >= 2 ? 3 : 2) : caught >= 8 ? 2 : 1; c.later(() => c.done(s, caught >= GOAL ? `낱말 ${GOAL}개를 모두 잡았어요! ${secs(t0)}초 · 놓친 낱말 ${3 - lives}개` : `낱말 ${caught}개를 잡았어요. 다시 하면 더 많이 잡을 수 있어요!`), 500); };
+      if (caught < MIN_PASS) {
+        const g0 = curGame, lv0 = c.level, got = caught;
+        c.later(() => {
+          stopGame(); sfx.bad();
+          ocard.className = 'ocard';
+          ocard.innerHTML = `<div class="bigstamp" style="border-color:#9A86B4;color:#9A86B4">다시<br>도전!</div>
+            <h3>낱말이 바닥에 떨어졌어요!</h3>
+            <p>지금까지 <b>${got}개</b>를 잡았어요.<br><b>${MIN_PASS}개 이상</b> 잡아야 미션이 끝나요. 다시 도전해 봐요!</p>
+            <div class="obtns"><button class="btn primary" type="button" id="againBtn">다시 하기 <small>엔터</small></button><button class="btn ghost" type="button" id="homeBtn">놀이터로</button></div>`;
+          overlay.hidden = false;
+          $('#againBtn').addEventListener('click', () => runGame(g0, lv0));
+          $('#homeBtn').addEventListener('click', goHome);
+        }, 500);
+        return;
+      }
+      const s = caught >= GOAL ? (lives >= 2 ? 3 : 2) : caught >= 10 ? 2 : 1;
+      c.later(() => c.done(s, caught >= GOAL ? `낱말 ${GOAL}개를 모두 잡았어요! ${secs(t0)}초 · 놓친 낱말 ${3 - lives}개` : `낱말 ${caught}개를 잡았어요! 더 연습하면 ${GOAL}개도 잡을 수 있어요!`), 500);
+    };
     const spawn = () => {
       const on = new Set(drops.map(d => d.w)), [e, w] = pick(LIST.filter(x => !on.has(x[1])));
       const d = el('div', 'drop', `<i>${e}</i>${w}`); rain.append(d);
@@ -2752,8 +2787,8 @@ const GAMES = [
     c.raf(t => {
       if (over) return;
       if (last == null) last = t; const dt = Math.min(.05, (t - last) / 1000); last = t;
-      spawnT -= dt; if (spawnT <= 0 && drops.length < 4) { spawn(); spawnT = Math.max(2.3, 4.6 - caught * .15); }
-      const v = 20 + caught * 1.5, floor = rain.clientHeight * .75 - 30;
+      spawnT -= dt; if (spawnT <= 0 && drops.length < 3) { spawn(); spawnT = Math.max(4.0, 6.8 - caught * .18); }
+      const v = 11 + caught * .6, floor = rain.clientHeight * .75 - 30;
       for (const d of drops.slice()) { d.y += v * dt; d.el.style.transform = `translateY(${d.y}px)`; if (d.y > floor) { remove(d, 'miss'); lives--; sfx.bad(); hud(); if (lives <= 0) { end(); return; } } }
     });
     c.key = (e, code) => {
@@ -2766,7 +2801,7 @@ const GAMES = [
       if (buf.length < 14) buf.push(j);
       const s = compose(buf); show(); sfx.key();
       const hit = drops.find(d => d.w === s);
-      if (hit) { addCheese(1, hit.el); remove(hit, 'got'); caught++; buf = []; show(); hud(); if (caught >= GOAL) end(); else spawnT = Math.min(spawnT, .5); }   // 빨리 칠수록 다음 낱말도 빨리 → 시간이 실력대로
+      if (hit) { addCheese(1, hit.el); remove(hit, 'got'); caught++; buf = []; show(); hud(); if (caught >= GOAL) end(); else if (drops.length === 0) spawnT = Math.min(spawnT, .5); }
     };
   } },
 
@@ -2840,7 +2875,7 @@ const GAMES = [
   run(c) { aiLesson(c, 2); } },
 { id: 'aiad', town: 'ai', title: 'AutoDraw 체험', skill: 'AI가 도와요', color: 'var(--sky)', r: 1.3, isNew: true,
   desc: '대충 그리면 AI가 멋진 그림을 추천해 줘요.',
-  how: ['AutoDraw는 놀이터 화면 안에서 열려요.', '다 그렸으면 위쪽 <b>← 수업으로 돌아가기</b>를 눌러요.', 'AI를 바르게 쓰는 법도 알아봐요.'],
+  how: ['AutoDraw는 놀이터 화면 안에서 열려요.', '다 그렸으면 위쪽 <b>← 수업으로 돌아가기</b>나 <b>🏠 놀이터로</b>를 눌러요.', 'AI를 바르게 쓰는 법도 알아봐요.'],
   run(c) { aiLesson(c, 3); } },
 { id: 'aiquiz', town: 'ai', title: 'AI 박사 퀴즈', skill: 'AI 정리', color: 'var(--sun)', r: 1, isNew: true, boss: true,
   desc: 'AI 놀이터에서 배운 것을 8문제로 정리해요. 실수 없이 빨리 풀면 랭킹에 올라가요!',
@@ -2926,12 +2961,13 @@ function aiMission(box, items, onDone, doneText) {
   };
   render();
 }
-// AutoDraw처럼 액자에 넣을 수 있는 사이트는 놀이터 화면 안에서 열어요 (← 수업으로 돌아가기)
+// AutoDraw처럼 액자에 넣을 수 있는 사이트는 놀이터 화면 안에서 열어요 (← 수업으로 돌아가기 / 🏠 놀이터로)
 function aiExt(c, url, title, onClose) {
-  const w = el('div', 'aiExt', `<div class="aiExtBar"><button type="button" class="btn primary">← 수업으로 돌아가기</button><b>${title}</b></div><iframe title="${title}" allow="clipboard-write" src="${url}"></iframe>`);
+  const w = el('div', 'aiExt', `<div class="aiExtBar"><button type="button" class="btn primary extBack">← 수업으로 돌아가기</button><button type="button" class="btn ghost extHome">🏠 놀이터로</button><b>${title}</b></div><iframe title="${title}" allow="clipboard-write" src="${url}"></iframe>`);
   document.body.append(w); document.body.style.overflow = 'hidden';
   const close = () => { if (!w.isConnected) return; w.remove(); document.body.style.overflow = ''; };
-  w.querySelector('button').addEventListener('click', () => { close(); if (onClose) onClose(); });
+  w.querySelector('.extBack').addEventListener('click', () => { close(); if (onClose) onClose(); });
+  w.querySelector('.extHome').addEventListener('click', () => { close(); goHome(); });
   c.stops.push(close);
 }
 const AI_UNITS = [
@@ -3037,9 +3073,10 @@ const AI_QUIZ = [
 function aiLesson(c, u) {
   const U = AI_UNITS[u];
   const wrap = el('div', 'aiWrap', `<div class="aiProg"><div class="aiBar"><i></i></div><span class="aiN"></span></div><div class="aiSlide" aria-live="polite"></div><p class="aiLock"></p>
-    <div class="aiNav"><button type="button" class="btn ghost aiPrev">◀ 이전</button><button type="button" class="btn primary aiNext">다음 ▶</button></div>`);
+    <div class="aiNav"><button type="button" class="btn ghost aiPrev">◀ 이전</button><button type="button" class="btn ghost aiHome">🏠 놀이터로</button><button type="button" class="btn primary aiNext">다음 ▶</button></div>`);
   c.body.append(wrap);
   const q = s => wrap.querySelector(s); let s = 0, ok = false;
+  q('.aiHome').addEventListener('click', goHome);
   const last = () => s === U.slides.length - 1;
   const nav = () => { q('.aiPrev').style.visibility = s ? 'visible' : 'hidden'; const n = q('.aiNext'); n.textContent = last() ? '탐험 완료! ✅' : '다음 ▶'; n.classList.toggle('dim', !ok); };
   const show = i => {
@@ -3066,7 +3103,7 @@ function raceGame(c) {
   const L = c.level, img = src => { const i = new Image(); i.src = src; return i; };
   const REAR = {}; RACE_CARS.forEach(k => REAR[k.n] = img(`img/race_car${k.n}_rear.webp`)); const CAT = img('img/race_cat_rear.webp');
   // 1) 차 고르기
-  const say = sayBox('어떤 차로 달릴까요? 마음에 드는 차를 <b>톡</b> 골라요!'), pickBox = el('div', 'racePick');
+  const say = sayBox('어떤 차로 달릴까요? 차를 <b>톡</b> 고르고, 키보드 <b>← → 방향키</b>로 운전해요!'), pickBox = el('div', 'racePick');
   c.body.append(say, pickBox);
   RACE_CARS.forEach((k, i) => {
     const b = el('button', 'raceCar' + (DATA.raceCar === k.n ? ' on' : ''), `<img src="img/race_car${k.n}_front.webp" alt=""><b>${i + 1}. ${k.name}</b>${k.open ? '<small>냥냥이가 보여요!</small>' : ''}`); b.type = 'button';
@@ -3082,8 +3119,9 @@ function raceGame(c) {
   function race(me) {
     const W = 960, H = 600, HZ = 230, YB = H + 80, CAM = 4, PZ = 1.6, RW = 520, LANE = RW * .62, DMAX = 160, SEG = 4, CARW = 230;
     const LEN = [1200, 1800][L], VMAX = [30, 36][L], NIGHT = L === 1;
-    const wrap = el('div', 'raceWrap'), cv = el('canvas', 'raceCv'), ctl = el('div', 'raceCtl', '<button type="button" data-a="L" aria-label="왼쪽으로">◀</button><button type="button" data-a="B" class="boost">🚀 부스터</button><button type="button" data-a="R" aria-label="오른쪽으로">▶</button>');
-    wrap.append(cv, ctl); c.body.append(wrap);
+    const tip = el('p', 'raceTip', '⌨️ 키보드 <b>← → 방향키</b>로 왼쪽·오른쪽 이동 · 🐟 먹으면 <b>자동 가속!</b> · <b>스페이스바</b>로 부스터');
+    const wrap = el('div', 'raceWrap'), cv = el('canvas', 'raceCv'), ctl = el('div', 'raceCtl', '<button type="button" data-a="L" aria-label="왼쪽으로">◀<small>← 키</small></button><button type="button" data-a="B" class="boost">🚀 부스터<small>스페이스바</small></button><button type="button" data-a="R" aria-label="오른쪽으로">▶<small>→ 키</small></button>');
+    wrap.append(tip, cv, ctl); c.body.append(wrap);
     const g = cv.getContext('2d');
     // 고정 코스 만들기
     let seed = L ? 777 : 2024; const rnd = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -3096,7 +3134,7 @@ function raceGame(c) {
       p += [40, 32][L] + rnd() * [30, 22][L];
     }
     const stars = Array.from({ length: 60 }, () => [rnd() * W, rnd() * HZ * .9, rnd() * 1.6 + .4]);
-    let pos = 0, v = 0, laneT = 1, laneP = 1, gauge = 0, boostT = 0, hitT = 0, hits = 0, fish = 0, t0 = 0, last = 0, cd = 3.6, over = false, endAt = 0;
+    let pos = 0, v = 0, laneT = 1, laneP = 1, gauge = 0, boostT = 0, fishT = 0, hitT = 0, hits = 0, fish = 0, t0 = 0, last = 0, cd = 3.6, over = false, endAt = 0;
     const hud = () => c.hud(chip('🏁', `${Math.min(LEN, Math.round(pos))} / ${LEN}m`) + chip('🐟', fish) + chip('⏱', `${t0 ? ((over ? endAt : performance.now()) - t0) / 1000 | 0 : 0}초`)); hud(); c.every(hud, 300);
     const steer = d => { if (over || cd > .6) return; const n = Math.max(0, Math.min(2, laneT + d)); if (n !== laneT) { laneT = n; sfx.tick(); } };
     const boost = () => { if (over || cd > .6) return; if (gauge >= 100 && boostT <= 0) { boostT = 2.5; gauge = 0; sfx.fanfare(); } else sfx.bad(); };
@@ -3125,16 +3163,16 @@ function raceGame(c) {
       // 진행
       if (cd > 0) { const before = Math.ceil(cd - .6); cd -= dt; const after = Math.ceil(cd - .6); if (after !== before && after >= 0) after > 0 ? sfx.tick() : sfx.ok(); if (cd <= .6 && !t0) t0 = performance.now(); }
       if (t0 && !over) {
-        boostT = Math.max(0, boostT - dt); hitT = Math.max(0, hitT - dt);
-        const target = hitT > .4 ? VMAX * .3 : VMAX * (boostT > 0 ? 1.6 : 1);
-        v += (target - v) * Math.min(1, dt * (target > v ? 1.3 : 4));
+        boostT = Math.max(0, boostT - dt); fishT = Math.max(0, fishT - dt); hitT = Math.max(0, hitT - dt);
+        const target = hitT > .4 ? VMAX * .3 : VMAX * (boostT > 0 ? 1.65 : fishT > 0 ? 1.38 : 1);
+        v += (target - v) * Math.min(1, dt * (target > v ? (boostT > 0 || fishT > 0 ? 2.6 : 1.4) : 4));
         pos += v * dt;
         objs.forEach(o => { if (o.t === 'car') o.pos += o.v * dt; });
         for (const o of objs) {
           if (o.done) continue; const rel = o.pos - pos;
           if (rel < PZ - 1.4 || rel > PZ + 2.2 || Math.abs(o.lane - laneP) > .55) continue;
-          if (o.t === 'fish') { o.done = true; fish++; gauge = Math.min(100, gauge + 34); sfx.ok(); }
-          else if (hitT <= 0) { hitT = 1.3; hits++; v *= .3; sfx.bad(); if (o.t === 'cone') { o.done = true; o.fly = 1; } }
+          if (o.t === 'fish') { o.done = true; fish++; gauge = Math.min(100, gauge + 34); fishT = Math.min(3.2, Math.max(fishT, 0) + 1.5); sfx.ok(); }
+          else if (hitT <= 0) { hitT = 1.3; fishT = 0; hits++; v *= .3; sfx.bad(); if (o.t === 'cone') { o.done = true; o.fly = 1; } }
         }
         if (pos >= LEN) { over = true; endAt = performance.now(); sfx.fanfare(); const sec = Math.round((endAt - t0) / 100) / 10, ideal = LEN / VMAX;
           c.rank = { town: 'key', game: 'race', level: L, tries: 1, sec };
@@ -3171,7 +3209,7 @@ function raceGame(c) {
         const s = S(rel), y = Y(s), sc = s / SP;
         if (o.t === 'me') {
           const x = laneX(laneP, SP), bob = Math.sin(now / 90) * (v > 1 ? 1.5 : 0);
-          if (boostT > 0) { g.fillStyle = 'rgba(255,170,60,.85)'; [-.28, .28].forEach(f => { g.beginPath(); g.ellipse(x + f * CARW, y + 6, 16, 28 + Math.random() * 14, 0, 0, 7); g.fill(); }); }
+          if (boostT > 0 || fishT > 0) { g.fillStyle = boostT > 0 ? 'rgba(255,95,162,.9)' : 'rgba(255,170,60,.85)'; const fl = boostT > 0 ? 28 : 18; [-.28, .28].forEach(f => { g.beginPath(); g.ellipse(x + f * CARW, y + 6, boostT > 0 ? 16 : 12, fl + Math.random() * 12, 0, 0, 7); g.fill(); }); }
           g.globalAlpha = hitT > 0 && Math.floor(now / 90) % 2 ? .45 : 1;
           drawCar(me, x, y + bob, CARW, (laneT - laneP) * -.12, true); g.globalAlpha = 1;
         } else if (o.t === 'car') drawCar(o.k, laneX(o.lane, s), y, CARW * .92 * sc, 0, true);
@@ -3194,7 +3232,7 @@ function raceGame(c) {
       g.font = `24px ${fishFont}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🏁', W - 34, 27);
       g.fillStyle = 'rgba(255,255,255,.88)'; g.beginPath(); g.roundRect(20, H - 50, 210, 32, 16); g.fill();
       g.fillStyle = gauge >= 100 ? '#FF5FA2' : '#FFB347'; g.beginPath(); g.roundRect(24, H - 46, Math.max(24, 202 * gauge / 100), 24, 12); g.fill();
-      g.fillStyle = '#3B2A4A'; g.font = '18px Jua, sans-serif'; g.fillText(gauge >= 100 ? '🚀 부스터 준비!' : '🐟 부스터', 125, H - 34);
+      g.fillStyle = '#3B2A4A'; g.font = '18px Jua, sans-serif'; g.fillText(boostT > 0 ? '🚀 슈퍼 부스터!' : gauge >= 100 ? '🚀 부스터 준비!' : fishT > 0 ? '🐟 자동 가속 중!' : '🐟 먹으면 빨라져요', 125, H - 34);
       ctl.querySelector('.boost').classList.toggle('ready', gauge >= 100 && boostT <= 0);
       if (cd > 0) { const n = Math.ceil(cd - .6); g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#6A4BE0'; g.lineWidth = 10; g.font = `${n > 0 ? 150 : 110}px Jua, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const tx = n > 0 ? String(n) : '출발!'; g.strokeText(tx, W / 2, H * .42); g.fillText(tx, W / 2, H * .42); }
       if (over) { g.fillStyle = 'rgba(255,255,255,.95)'; g.strokeStyle = '#FF5FA2'; g.lineWidth = 10; g.font = '110px Jua, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeText('골인!', W / 2, H * .4); g.fillText('골인!', W / 2, H * .4); }
@@ -3808,13 +3846,14 @@ function openGame(id) {
 function showIntro(g, pickLv) {
   const st = stOf(g.id); let sel = pickLv ?? 0;
   if (pickLv == null && g.levels) { for (let i = 0; i < nLv(g); i++) if (unlocked(g, i) && st[i] < 3) { sel = i; break; } }
-  ocard.className = 'ocard';
-  ocard.innerHTML = `<div class="oart" style="background:${g.color}">${artOf(g)}</div>
-    <span class="skillchip">${g.skill}</span><h3>${g.title}</h3>
+  const manyLv = g.levels && g.levels.length >= 4;
+  ocard.className = 'ocard intro' + (manyLv ? ' manyLv' : '');
+  ocard.innerHTML = `<div class="ohead"><div class="oart" style="background:${g.color}">${artOf(g)}</div>
+    <div class="otitle"><span class="skillchip">${g.skill}</span><h3>${g.title}</h3></div></div>
     <ol class="how">${g.how.map(h => `<li>${h}</li>`).join('')}</ol>
     ${g.levels ? `<div class="lvPick">${g.levels.map((l, i) => `<button type="button" class="lvOpt${i === sel ? ' on' : ''}" data-i="${i}" ${unlocked(g, i) ? '' : 'disabled'}><b>${unlocked(g, i) ? '' : '🔒 '}${i + 1}단계 · ${l[0]}</b><small>${unlocked(g, i) ? l[1] : '앞 단계를 깨면 열려요'}</small><span class="st">${'★'.repeat(st[i])}${'☆'.repeat(3 - st[i])}</span></button>`).join('')}</div>` : ''}
-    ${g.keys ? '<p style="font-size:15px;color:var(--ink2);margin-top:-6px">키보드 놀이예요. 시작을 누른 다음 키보드에 손을 올려요.</p>' : ''}
-    <button class="btn primary" type="button" id="goBtn">시작! <small>엔터</small></button>`;
+    <div class="ofoot">${g.keys ? '<p class="oktip">⌨️ 시작을 누른 다음 키보드에 손을 올려요.</p>' : ''}
+    <button class="btn primary" type="button" id="goBtn">시작! <small>엔터</small></button></div>`;
   overlay.hidden = false;
   ocard.querySelectorAll('.lvOpt').forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; ocard.querySelectorAll('.lvOpt').forEach(x => x.classList.toggle('on', x === b)); sfx.tick(); }));
   $('#goBtn').addEventListener('click', () => { ac(); runGame(g, sel); });
