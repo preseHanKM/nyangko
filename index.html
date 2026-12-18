@@ -2744,7 +2744,62 @@ const GAMES = [
     };
   } },
 
-/* ---- 18. hangul: falling words ---- */
+/* ---- 18. hangul: secret password ---- */
+{ id: 'secret', town: 'han', title: '비밀 암호 만들기', skill: '한글 + 숫자 + 띄어쓰기', color: 'var(--sun)', r: -1.2, keys: true,
+  desc: '냥냥이 보물 상자의 암호를 만들어요. 규칙이 하나씩 늘어나요!',
+  how: ['한글, 숫자, 띄어쓰기로 암호를 쳐요. 지울 때는 <b>백스페이스</b>.', '규칙을 지키면 다음 규칙이 나타나요. 규칙마다 🐟 참치!', '<b>규칙 8개</b>를 한꺼번에 다 지키면 보물 상자가 열려요!'],
+  run(c) {
+    c.grabAll = true;
+    const WORDS = [...new Set(STUFF.map(s => s[1].replace(/ /g, '')).concat(EASY.map(w => w[1]), MED.map(w => w[1])))];
+    const sylls = s => [...s].map(ch => ch.charCodeAt(0) - 0xAC00).filter(n => n >= 0 && n < 11172);
+    const DBL = 'ㄲㄸㅃㅆㅉ';
+    const RULES = [
+      ['암호는 3글자 이상이어야 해요.', s => [...s.replace(/ /g, '')].length >= 3],
+      ['띄어쓰기가 하나 있어야 해요. (스페이스바)', s => s.includes(' ')],
+      ['받침이 있는 글자가 들어가야 해요.', s => sylls(s).some(n => n % 28)],
+      ['물건 이름이 하나 들어가야 해요. (예: 연필, 가방, 시계)', s => WORDS.some(w => s.includes(w))],
+      ['숫자 두 개를 더해서 7이 되도록 넣어요. (키보드 맨 윗줄 · 예: 3과 4)', s => { const d = (s.match(/\d/g) || []).map(Number); return d.length === 2 && d[0] + d[1] === 7; }],
+      ['쌍자음(ㄲ ㄸ ㅃ ㅆ ㅉ)이 들어간 글자가 있어야 해요. 시프트를 써요!', s => sylls(s).some(n => DBL.includes(CHO[Math.floor(n / 588)]) || ['ㄲ', 'ㅆ'].includes(JONG[n % 28]))],
+      ["냥냥이가 좋아하는 '참치'가 들어가야 해요.", s => s.includes('참치')],
+      ['암호는 15글자를 넘으면 안 돼요.', s => [...s].length <= 15],
+    ];
+    const say = sayBox('보물 상자 암호를 만들어요. 아무 글자나 쳐 볼까요?'), box = el('div', 'pwbox'), rules = el('div', 'rules'), kb = makeKB();
+    box.innerHTML = '<span class="lab">암호</span><span class="out"></span><span class="len"></span>';
+    const sec = el('div', 'secret'); sec.append(say, box, rules, kb.el); c.body.append(sec);
+    const out = box.querySelector('.out'), len = box.querySelector('.len');
+    let buf = [], shown = 1, over = false; const t0 = performance.now();
+    const check = () => {
+      const s = compose(buf);
+      out.innerHTML = [...s].map(ch => ch === ' ' ? '<span class="spc" aria-label="띄어쓰기"></span>' : escH(ch)).join('') + '<span class="caret"></span>';
+      len.textContent = `${[...s].length}글자`;
+      const res = RULES.map(r => r[1](s));
+      let first = res.indexOf(false); if (first < 0) first = RULES.length;
+      const before = shown; shown = Math.min(RULES.length, Math.max(shown, first + 1));
+      rules.innerHTML = RULES.slice(0, shown).map((r, i) => [r, i]).reverse().map(([r, i]) => `<div class="rule ${res[i] ? 'ok' : 'no'}${i >= before ? ' newr' : ''}"><b>${res[i] ? '✔' : '✖'} 규칙 ${i + 1}</b><span>${r[0]}</span></div>`).join('');
+      if (shown > before) addCheese(shown - before, box);
+      c.hud(chip('🔐', `규칙 ${res.slice(0, shown).filter(Boolean).length} / ${RULES.length}`));
+      if (res.every(Boolean) && shown === RULES.length && !over) {
+        over = true; sfx.win(); say.set(`철컥! 암호 <b>${escH(s)}</b>로 보물 상자가 열렸어요!`);
+        const t = secs(t0); c.later(() => c.done(t <= 240 ? 3 : t <= 420 ? 2 : 1, `암호 '${s}'(으)로 규칙 ${RULES.length}개를 모두 지켰어요!`), 1100);
+      }
+    };
+    c.key = (e, code) => {
+      if (over) return;
+      if (/^(Shift|Control|Alt|Meta|CapsLock)/.test(code)) { kb.press(code); return; }
+      kb.press(code);
+      if (code === 'Backspace') { buf.pop(); check(); return; }
+      let ch = null;
+      if (code === 'Space') ch = ' ';
+      else if (/^(Digit|Numpad)\d$/.test(code) && !e.shiftKey) ch = code.slice(-1);
+      else ch = jamoOf(code, e.shiftKey);
+      if (!ch) return;
+      if (buf.length < 40) { buf.push(ch); sfx.key(); }
+      check();
+    };
+    check();
+  } },
+
+/* ---- 19. hangul: falling words ---- */
 { id: 'rain', town: 'han', title: '낱말 비', skill: '낱말 치기', color: 'var(--rain)', r: 1.3, keys: true,
   desc: '하늘에서 떨어지는 물건 이름을 땅에 닿기 전에 쳐요. 5개 이상 잡아야 성공!',
   how: ['물건 이름이 비처럼 천천히 내려와요.', '땅에 닿기 전에 그 낱말을 쳐요. 맞게 치면 <b>쏙</b> 사라지고 참치를 받아요.', '틀렸으면 <b>백스페이스</b>로 지워요. 하트 3개가 다 떨어지기 전에 <b>5개 이상</b> 잡아야 성공! 15개를 다 잡으면 최고예요!'],
@@ -2803,61 +2858,6 @@ const GAMES = [
       const hit = drops.find(d => d.w === s);
       if (hit) { addCheese(1, hit.el); remove(hit, 'got'); caught++; buf = []; show(); hud(); if (caught >= GOAL) end(); else if (drops.length === 0) spawnT = Math.min(spawnT, .5); }
     };
-  } },
-
-/* ---- 19. hangul: secret password ---- */
-{ id: 'secret', town: 'han', title: '비밀 암호 만들기', skill: '한글 + 숫자 + 띄어쓰기', color: 'var(--sun)', r: -1.2, keys: true,
-  desc: '냥냥이 보물 상자의 암호를 만들어요. 규칙이 하나씩 늘어나요!',
-  how: ['한글, 숫자, 띄어쓰기로 암호를 쳐요. 지울 때는 <b>백스페이스</b>.', '규칙을 지키면 다음 규칙이 나타나요. 규칙마다 🐟 참치!', '<b>규칙 8개</b>를 한꺼번에 다 지키면 보물 상자가 열려요!'],
-  run(c) {
-    c.grabAll = true;
-    const WORDS = [...new Set(STUFF.map(s => s[1].replace(/ /g, '')).concat(EASY.map(w => w[1]), MED.map(w => w[1])))];
-    const sylls = s => [...s].map(ch => ch.charCodeAt(0) - 0xAC00).filter(n => n >= 0 && n < 11172);
-    const DBL = 'ㄲㄸㅃㅆㅉ';
-    const RULES = [
-      ['암호는 3글자 이상이어야 해요.', s => [...s.replace(/ /g, '')].length >= 3],
-      ['띄어쓰기가 하나 있어야 해요. (스페이스바)', s => s.includes(' ')],
-      ['받침이 있는 글자가 들어가야 해요.', s => sylls(s).some(n => n % 28)],
-      ['물건 이름이 하나 들어가야 해요. (예: 연필, 가방, 시계)', s => WORDS.some(w => s.includes(w))],
-      ['숫자 두 개를 더해서 7이 되도록 넣어요. (키보드 맨 윗줄 · 예: 3과 4)', s => { const d = (s.match(/\d/g) || []).map(Number); return d.length === 2 && d[0] + d[1] === 7; }],
-      ['쌍자음(ㄲ ㄸ ㅃ ㅆ ㅉ)이 들어간 글자가 있어야 해요. 시프트를 써요!', s => sylls(s).some(n => DBL.includes(CHO[Math.floor(n / 588)]) || ['ㄲ', 'ㅆ'].includes(JONG[n % 28]))],
-      ["냥냥이가 좋아하는 '참치'가 들어가야 해요.", s => s.includes('참치')],
-      ['암호는 15글자를 넘으면 안 돼요.', s => [...s].length <= 15],
-    ];
-    const say = sayBox('보물 상자 암호를 만들어요. 아무 글자나 쳐 볼까요?'), box = el('div', 'pwbox'), rules = el('div', 'rules'), kb = makeKB();
-    box.innerHTML = '<span class="lab">암호</span><span class="out"></span><span class="len"></span>';
-    const sec = el('div', 'secret'); sec.append(say, box, rules, kb.el); c.body.append(sec);
-    const out = box.querySelector('.out'), len = box.querySelector('.len');
-    let buf = [], shown = 1, over = false; const t0 = performance.now();
-    const check = () => {
-      const s = compose(buf);
-      out.innerHTML = [...s].map(ch => ch === ' ' ? '<span class="spc" aria-label="띄어쓰기"></span>' : escH(ch)).join('') + '<span class="caret"></span>';
-      len.textContent = `${[...s].length}글자`;
-      const res = RULES.map(r => r[1](s));
-      let first = res.indexOf(false); if (first < 0) first = RULES.length;
-      const before = shown; shown = Math.min(RULES.length, Math.max(shown, first + 1));
-      rules.innerHTML = RULES.slice(0, shown).map((r, i) => [r, i]).reverse().map(([r, i]) => `<div class="rule ${res[i] ? 'ok' : 'no'}${i >= before ? ' newr' : ''}"><b>${res[i] ? '✔' : '✖'} 규칙 ${i + 1}</b><span>${r[0]}</span></div>`).join('');
-      if (shown > before) addCheese(shown - before, box);
-      c.hud(chip('🔐', `규칙 ${res.slice(0, shown).filter(Boolean).length} / ${RULES.length}`));
-      if (res.every(Boolean) && shown === RULES.length && !over) {
-        over = true; sfx.win(); say.set(`철컥! 암호 <b>${escH(s)}</b>로 보물 상자가 열렸어요!`);
-        const t = secs(t0); c.later(() => c.done(t <= 240 ? 3 : t <= 420 ? 2 : 1, `암호 '${s}'(으)로 규칙 ${RULES.length}개를 모두 지켰어요!`), 1100);
-      }
-    };
-    c.key = (e, code) => {
-      if (over) return;
-      if (/^(Shift|Control|Alt|Meta|CapsLock)/.test(code)) { kb.press(code); return; }
-      kb.press(code);
-      if (code === 'Backspace') { buf.pop(); check(); return; }
-      let ch = null;
-      if (code === 'Space') ch = ' ';
-      else if (/^(Digit|Numpad)\d$/.test(code) && !e.shiftKey) ch = code.slice(-1);
-      else ch = jamoOf(code, e.shiftKey);
-      if (!ch) return;
-      if (buf.length < 40) { buf.push(ch); sfx.key(); }
-      check();
-    };
-    check();
   } },
 
 /* ---- 5. AI 놀이터: 단원마다 슬라이드 수업 (aiLesson), 마무리는 AI 박사 퀴즈 ---- */
